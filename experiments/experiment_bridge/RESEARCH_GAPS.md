@@ -71,3 +71,7 @@ Note 2026-11-17, after this entry was written: [sim/](sim/README.md) exercises t
 ## Subsequent progress — 2026-11-17
 
 At the user's request, [v1](v1/README.md) now supplies checked numerical routing, a role-aware source view, a strict byte contract, and an actual COBOL fixed-record round trip. These are bounded software progress on the representation gap, not a repair of the received copybook or a decimal-arithmetic ledger. Gated calibration is implemented and tested on illustrative finite fixtures; no empirical calibration study or real model experiment has been run. The semantic-assignment and physical-reading gaps above remain open.
+
+## Cross-machine resume — EMPIRICAL
+
+Note 2026-11-30, Perplexity: **Gap / knowledge state:** NOT_STUDIED. EBR_023 shows a bitwise resume at 17 significant digits in one process on one machine. **Research question:** does the same snapshot resume bitwise on another platform or Python build? **Method:** run `snapshot/resume_bench.py` on a second machine and compare records. **Falsifier:** any bitwise mismatch at 17 digits. **What it opens:** whether a snapshot can stand in for its equations across machines, or only within one.

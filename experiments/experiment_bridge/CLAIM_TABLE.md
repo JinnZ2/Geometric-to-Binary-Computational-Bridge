@@ -102,3 +102,25 @@ Note 2026-11-30, Perplexity: `x + 2` returns 5.0 for x = 5 (the constant is drop
 ## EBR_022 — The specimen's text describes behavior the code does not have — SUPPORTED
 
 Note 2026-11-30, Perplexity: the text says run 3 reads `x + y` as VAR_CONST (the key's level-2 code is 1, VAR_VAR; `has_var and has_var` is always true when a letter is present); that a hit does not re-parse (every call parses the string); that the ledger is exact fixed point with "zero floating-point drift" (values are Python floats, `0.1 + 0.2` returns 0.30000000000000004, and the 4-decimal `cached_result` is written and never read); and that `sin` gets a new code (L1 is unchanged after the VOID). No vector, embedding or learned codebook is present, and the "jibni threshold" is not in the code. Evidence: same snapshot; `audit/ncm-audit.md` for what NCM's nested dropout trains (a kept prefix, not a level standing alone). Refuter: the unchanged file showing any of those behaviors.
+
+These rows record what T5 (`snapshot/resume_bench.py`) measures at its declared settings. The evidence is [the run record](snapshot/resume_bench_run.json); the page is [RESUME_BENCH.md](snapshot/RESUME_BENCH.md). They are statements about five small systems on one machine in one process. They are not about checkpointing or compression in general. Every tolerance, horizon and step size is the bench's own choice.
+
+## EBR_023 — A float snapshot resumes bitwise only at 17 significant digits — SUPPORTED
+
+Note 2026-11-30, Perplexity: on both the spiral and the Lorenz system (RK4, dt 0.01, snapshot at 10 s), a state stored at 17 significant digits resumes bitwise at every horizon from 1 s to 30 s. At 16 digits none does: the largest error is 8.3e-17 on the spiral and 2.2e-2 on Lorenz at 30 s. That 17 digits round-trip an IEEE double is a known property of the format (DERIVED); the bench observes it holding for these runs. Refuter: a bitwise mismatch at 17 digits, or a bitwise match at 16, on replay.
+
+## EBR_024 — The digits a resume needs depend on the system and the horizon — SUPPORTED
+
+Note 2026-11-30, Perplexity: within an absolute 1e-6, the Lorenz resume needs 8, 9, 10, 15 and 17 significant digits at horizons of 1, 5, 10, 20 and 30 s. The spiral needs 6 digits up to 10 s and 5 digits at 20 s and 30 s, because its injected error decays. T4 reads the 3-digit, 30 s growth ratios as STABLE_LOSSY (0.0524) and CHAOTIC_REFRESH (846). EBR_018's ratio of 16980 came from different settings (decimals rather than significant digits, and another snapshot time). Both ratios are above T4's limit, and EBR_018 is unchanged. Refuter: a different coarsest-digit count at any horizon on replay.
+
+## EBR_025 — Past a point the saved state is larger than its generator — SUPPORTED
+
+Note 2026-11-30, Perplexity: the Fibonacci word's generator (rule, start and level count) is 51 bytes of compact JSON. The word exceeds it from level 8. At level 25 the word is 196,418 bytes, and resuming from it skips 514,226 letters of work. The ODE states (47 and 65 bytes exact) are smaller than their parameter records (97 and 125 bytes) and skip 1,000 steps each. Storage and work trade against each other in opposite directions on these two kinds of system. Refuter: different byte counts on replay. The counts are compact JSON text, not a codec.
+
+## EBR_026 — The math-cache key is a summary that holds several functions — SUPPORTED
+
+Note 2026-11-30, Perplexity: across 624 formulas from a fixed grammar (x, y, z, 2 joined with +, *, -, 2 and 3 leaves), the unchanged DeepSeek specimen gives 58 keys and no key for 80 formulas. Of the 58 keys, 52 hold more than one function, judged by values at three fixed points. Key `0-0-11` holds 28 formulas and 7 functions. Read as a snapshot, the key is a SUMMARY and T4 returns VOID for resuming a value from it. This extends EBR_020 from one collision to a count. Refuter: a different key or function count on replay.
+
+## EBR_027 — The tesseract angles need 6 or 10 decimals depending on the tolerance — SUPPORTED
+
+Note 2026-11-30, Perplexity: rounding Kimi's four Q1 angles (explorative-math 56737ba) to d decimals and recomputing k with that repository's toolkit gives [2, 4, 8] at rel_tol 1e-6 from d = 6, and at 1e-9 from d = 10. At 1e-9, d = 8 and 9 give [2, 4]; coarser roundings give [2]. Q1 stays open in explorative-math; this row only records how much precision the received result needs. Refuter: a different coarsest d on replay at that commit.
