@@ -90,3 +90,15 @@ The same rounding on the Lorenz system gives an error ratio of 16980 at the 30 s
 
 The letter counts resume exactly as counts, but they are a many-to-one summary of the word: at level 8 the counts (34, 21) fit 841,728,816,603,675 distinct words, and the script records the claim's value and measured fields as null with verdict `void`. Refuter: a decoder that returns the level-8 word from its two counts alone. The count of words is arithmetic (55 choose 21), not a measurement; the finding is that the specimen keeps this as a VOID and does not fill it.
 
+
+## EBR_020 — The math-cache specimen's key merges distinct formulas — SUPPORTED
+
+Note 2026-11-30, Perplexity: DeepSeek's specimen (`evidence/deepseek_math_cache_as_received/`) keys a formula by first operator found, operand flag and sorted variable letters. `x + y * z` and `x * y + z` get one key, `0-1-10`; with x, y, z = 2, 3, 4 the first returns 9.0 (arithmetic 14) and the second, a cache hit, 5.0 (arithmetic 10). Evidence: [replay snapshot](evidence/deepseek_math_cache_reproduction.json), case `key_collision`. Refuter: two distinct formulas never sharing a key in that replay, or each hit returning the arithmetic value.
+
+## EBR_021 — The specimen's results differ from arithmetic outside `x + y` — SUPPORTED
+
+Note 2026-11-30, Perplexity: `x + 2` returns 5.0 for x = 5 (the constant is dropped), then raises IndexError on the cache hit; `x * y + z` returns 9.0 (all three summed, arithmetic 10); a warm `x + y + z` uses two terms (30.0, arithmetic 60); `x - y` returns VOID though `SUB` is in the codebook. The three demo runs print 15, 50 and 350 as the text states. Evidence: same snapshot, cases `constant_operand`, `mixed_operators`, `three_terms_warm`, `subtraction`, `demo_runs`. Refuter: the unchanged file returning the arithmetic value on those inputs.
+
+## EBR_022 — The specimen's text describes behavior the code does not have — SUPPORTED
+
+Note 2026-11-30, Perplexity: the text says run 3 reads `x + y` as VAR_CONST (the key's level-2 code is 1, VAR_VAR; `has_var and has_var` is always true when a letter is present); that a hit does not re-parse (every call parses the string); that the ledger is exact fixed point with "zero floating-point drift" (values are Python floats, `0.1 + 0.2` returns 0.30000000000000004, and the 4-decimal `cached_result` is written and never read); and that `sin` gets a new code (L1 is unchanged after the VOID). No vector, embedding or learned codebook is present, and the "jibni threshold" is not in the code. Evidence: same snapshot; `audit/ncm-audit.md` for what NCM's nested dropout trains (a kept prefix, not a level standing alone). Refuter: the unchanged file showing any of those behaviors.

@@ -1,0 +1,459 @@
+{
+ "cases": {
+  "constant_operand": {
+   "codebook": {
+    "L1": {
+     "ADD": 0,
+     "MUL": 1,
+     "SUB": 2
+    },
+    "L2": {
+     "CONST_CONST": 2,
+     "VAR_CONST": 0,
+     "VAR_VAR": 1
+    },
+    "L3": {
+     "x": 10
+    }
+   },
+   "ledger": {
+    "0-0-10": {
+     "ast": "x + 2",
+     "cached_result": "5.0000",
+     "operator": "+",
+     "vars": [
+      "x"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "agrees": false,
+     "arithmetic": 7.0,
+     "expr": "x + 2",
+     "hit": false,
+     "key": "0-0-10",
+     "printed": [
+      "-> NCM Picture generated: 0-0-10 for 'x + 2'",
+      "   [CACHE MISS] Snippet not in NCM. Computing and committing to COBOL ledger.",
+      "   [EXECUTION] Raw calculation complete: 5.0"
+     ],
+     "returned": 5.0,
+     "values": {
+      "x": 5.0
+     }
+    },
+    {
+     "agrees": false,
+     "arithmetic": 3.0,
+     "expr": "x + 2",
+     "hit": true,
+     "key": "0-0-10",
+     "printed": [
+      "-> NCM Picture generated: 0-0-10 for 'x + 2'",
+      "   [CACHE HIT] Found exact prior computation in COBOL ledger."
+     ],
+     "returned": "IndexError: list index out of range",
+     "values": {
+      "x": 1.0
+     }
+    }
+   ]
+  },
+  "float_sum": {
+   "codebook": {
+    "L1": {
+     "ADD": 0,
+     "MUL": 1,
+     "SUB": 2
+    },
+    "L2": {
+     "CONST_CONST": 2,
+     "VAR_CONST": 0,
+     "VAR_VAR": 1
+    },
+    "L3": {
+     "xy": 10
+    }
+   },
+   "ledger": {
+    "0-1-10": {
+     "ast": "x + y",
+     "cached_result": "0.3000",
+     "operator": "+",
+     "vars": [
+      "x",
+      "y"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "agrees": false,
+     "arithmetic": 0.3,
+     "expr": "x + y",
+     "hit": false,
+     "key": "0-1-10",
+     "printed": [
+      "-> NCM Picture generated: 0-1-10 for 'x + y'",
+      "   [CACHE MISS] Snippet not in NCM. Computing and committing to COBOL ledger.",
+      "   [EXECUTION] Raw calculation complete: 0.30000000000000004"
+     ],
+     "returned": 0.30000000000000004,
+     "values": {
+      "x": 0.1,
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  "key_collision": {
+   "codebook": {
+    "L1": {
+     "ADD": 0,
+     "MUL": 1,
+     "SUB": 2
+    },
+    "L2": {
+     "CONST_CONST": 2,
+     "VAR_CONST": 0,
+     "VAR_VAR": 1
+    },
+    "L3": {
+     "xyz": 10
+    }
+   },
+   "ledger": {
+    "0-1-10": {
+     "ast": "x + y * z",
+     "cached_result": "9.0000",
+     "operator": "+",
+     "vars": [
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "agrees": false,
+     "arithmetic": 14.0,
+     "expr": "x + y * z",
+     "hit": false,
+     "key": "0-1-10",
+     "printed": [
+      "-> NCM Picture generated: 0-1-10 for 'x + y * z'",
+      "   [CACHE MISS] Snippet not in NCM. Computing and committing to COBOL ledger.",
+      "   [EXECUTION] Raw calculation complete: 9.0"
+     ],
+     "returned": 9.0,
+     "values": {
+      "x": 2.0,
+      "y": 3.0,
+      "z": 4.0
+     }
+    },
+    {
+     "agrees": false,
+     "arithmetic": 10.0,
+     "expr": "x * y + z",
+     "hit": true,
+     "key": "0-1-10",
+     "printed": [
+      "-> NCM Picture generated: 0-1-10 for 'x * y + z'",
+      "   [CACHE HIT] Found exact prior computation in COBOL ledger.",
+      "   [EXECUTION] Applied cached formula structure to new values: 5.0"
+     ],
+     "returned": 5.0,
+     "values": {
+      "x": 2.0,
+      "y": 3.0,
+      "z": 4.0
+     }
+    }
+   ]
+  },
+  "mixed_operators": {
+   "codebook": {
+    "L1": {
+     "ADD": 0,
+     "MUL": 1,
+     "SUB": 2
+    },
+    "L2": {
+     "CONST_CONST": 2,
+     "VAR_CONST": 0,
+     "VAR_VAR": 1
+    },
+    "L3": {
+     "xyz": 10
+    }
+   },
+   "ledger": {
+    "0-1-10": {
+     "ast": "x * y + z",
+     "cached_result": "9.0000",
+     "operator": "+",
+     "vars": [
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "agrees": false,
+     "arithmetic": 10.0,
+     "expr": "x * y + z",
+     "hit": false,
+     "key": "0-1-10",
+     "printed": [
+      "-> NCM Picture generated: 0-1-10 for 'x * y + z'",
+      "   [CACHE MISS] Snippet not in NCM. Computing and committing to COBOL ledger.",
+      "   [EXECUTION] Raw calculation complete: 9.0"
+     ],
+     "returned": 9.0,
+     "values": {
+      "x": 2.0,
+      "y": 3.0,
+      "z": 4.0
+     }
+    }
+   ]
+  },
+  "sin": {
+   "L1_after": {
+    "ADD": 0,
+    "MUL": 1,
+    "SUB": 2
+   },
+   "codebook": {
+    "L1": {
+     "ADD": 0,
+     "MUL": 1,
+     "SUB": 2
+    },
+    "L2": {
+     "CONST_CONST": 2,
+     "VAR_CONST": 0,
+     "VAR_VAR": 1
+    },
+    "L3": {}
+   },
+   "ledger": {},
+   "rows": [
+    {
+     "agrees": false,
+     "arithmetic": null,
+     "expr": "sin(x)",
+     "hit": false,
+     "key": "VOID",
+     "printed": [
+      "[VOID] Cannot quantize: sin(x). Falling back to raw parser."
+     ],
+     "returned": "CALCULATE_RAW",
+     "values": {
+      "x": 0.5
+     }
+    }
+   ]
+  },
+  "subtraction": {
+   "codebook": {
+    "L1": {
+     "ADD": 0,
+     "MUL": 1,
+     "SUB": 2
+    },
+    "L2": {
+     "CONST_CONST": 2,
+     "VAR_CONST": 0,
+     "VAR_VAR": 1
+    },
+    "L3": {}
+   },
+   "ledger": {},
+   "rows": [
+    {
+     "agrees": false,
+     "arithmetic": 2.0,
+     "expr": "x - y",
+     "hit": false,
+     "key": "VOID",
+     "printed": [
+      "[VOID] Cannot quantize: x - y. Falling back to raw parser."
+     ],
+     "returned": "CALCULATE_RAW",
+     "values": {
+      "x": 5.0,
+      "y": 3.0
+     }
+    }
+   ]
+  },
+  "three_terms_warm": {
+   "codebook": {
+    "L1": {
+     "ADD": 0,
+     "MUL": 1,
+     "SUB": 2
+    },
+    "L2": {
+     "CONST_CONST": 2,
+     "VAR_CONST": 0,
+     "VAR_VAR": 1
+    },
+    "L3": {
+     "xyz": 10
+    }
+   },
+   "ledger": {
+    "0-1-10": {
+     "ast": "x + y + z",
+     "cached_result": "6.0000",
+     "operator": "+",
+     "vars": [
+      "x",
+      "y",
+      "z"
+     ]
+    }
+   },
+   "rows": [
+    {
+     "agrees": true,
+     "arithmetic": 6.0,
+     "expr": "x + y + z",
+     "hit": false,
+     "key": "0-1-10",
+     "printed": [
+      "-> NCM Picture generated: 0-1-10 for 'x + y + z'",
+      "   [CACHE MISS] Snippet not in NCM. Computing and committing to COBOL ledger.",
+      "   [EXECUTION] Raw calculation complete: 6.0"
+     ],
+     "returned": 6.0,
+     "values": {
+      "x": 1.0,
+      "y": 2.0,
+      "z": 3.0
+     }
+    },
+    {
+     "agrees": false,
+     "arithmetic": 60.0,
+     "expr": "x + y + z",
+     "hit": true,
+     "key": "0-1-10",
+     "printed": [
+      "-> NCM Picture generated: 0-1-10 for 'x + y + z'",
+      "   [CACHE HIT] Found exact prior computation in COBOL ledger.",
+      "   [EXECUTION] Applied cached formula structure to new values: 30.0"
+     ],
+     "returned": 30.0,
+     "values": {
+      "x": 10.0,
+      "y": 20.0,
+      "z": 30.0
+     }
+    }
+   ]
+  }
+ },
+ "demo_runs": {
+  "codebook": {
+   "L1": {
+    "ADD": 0,
+    "MUL": 1,
+    "SUB": 2
+   },
+   "L2": {
+    "CONST_CONST": 2,
+    "VAR_CONST": 0,
+    "VAR_VAR": 1
+   },
+   "L3": {
+    "ab": 11,
+    "xy": 10
+   }
+  },
+  "ledger": {
+   "0-1-10": {
+    "ast": "x + y",
+    "cached_result": "15.0000",
+    "operator": "+",
+    "vars": [
+     "x",
+     "y"
+    ]
+   },
+   "0-1-11": {
+    "ast": "a + b",
+    "cached_result": "50.0000",
+    "operator": "+",
+    "vars": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  "rows": [
+   {
+    "agrees": true,
+    "arithmetic": 15.0,
+    "expr": "x + y",
+    "hit": false,
+    "key": "0-1-10",
+    "printed": [
+     "-> NCM Picture generated: 0-1-10 for 'x + y'",
+     "   [CACHE MISS] Snippet not in NCM. Computing and committing to COBOL ledger.",
+     "   [EXECUTION] Raw calculation complete: 15.0"
+    ],
+    "returned": 15.0,
+    "values": {
+     "x": 5.0,
+     "y": 10.0
+    }
+   },
+   {
+    "agrees": true,
+    "arithmetic": 50.0,
+    "expr": "a + b",
+    "hit": false,
+    "key": "0-1-11",
+    "printed": [
+     "-> NCM Picture generated: 0-1-11 for 'a + b'",
+     "   [CACHE MISS] Snippet not in NCM. Computing and committing to COBOL ledger.",
+     "   [EXECUTION] Raw calculation complete: 50.0"
+    ],
+    "returned": 50.0,
+    "values": {
+     "a": 20.0,
+     "b": 30.0
+    }
+   },
+   {
+    "agrees": true,
+    "arithmetic": 350.0,
+    "expr": "x + y",
+    "hit": true,
+    "key": "0-1-10",
+    "printed": [
+     "-> NCM Picture generated: 0-1-10 for 'x + y'",
+     "   [CACHE HIT] Found exact prior computation in COBOL ledger.",
+     "   [EXECUTION] Applied cached formula structure to new values: 350.0"
+    ],
+    "returned": 350.0,
+    "values": {
+     "x": 100.0,
+     "y": 250.0
+    }
+   }
+  ]
+ },
+ "level2_code_for_x_plus_y": "1",
+ "python": "3.14.8",
+ "sha256": "3d99724e7183023e623ca9046a9aa8fa78184892209e3ac539dc9ebda9ec6bf7",
+ "specimen": "experiments/experiment_bridge/evidence/deepseek_math_cache_as_received/ncm_math_cache.py"
+}

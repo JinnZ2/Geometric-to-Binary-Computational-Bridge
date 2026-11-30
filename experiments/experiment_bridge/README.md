@@ -86,3 +86,16 @@ Note 2026-11-17, after Kimi round 2: `evidence/equation_search_as_received/` hol
 
 Note 2026-11-17, after Kimi round 2 merged: [snapshot/](snapshot/README.md) sorts the ten received `snapshot_delta` claims into four classes (CONTEXT_FREE_EXACT, STABLE_LOSSY, CHAOTIC_REFRESH, SUMMARY_ONLY) and applies one resume rule per class: exact always, lossy with a stated bound, growing error only with refresh, a summary VOID. Built from EBR_016 to EBR_019; it reads the specimen record and edits nothing under `evidence/`. PROPOSED.
 
+## Subsequent specimen — DeepSeek math cache
+
+Note 2026-11-30, Perplexity, at the owner's request: `evidence/deepseek_math_cache_as_received/` holds DeepSeek's "NCM Math Snippet Protocol" as pasted (`response.md`) and its code cut out by program (`ncm_math_cache.py`), with sha256 in `MANIFEST.json`. The prompt was not received.
+
+```sh
+python experiments/experiment_bridge/evidence/reproduce_deepseek_math_cache.py --output /tmp/experiment-bridge-deepseek.json
+python tests/test_experiment_bridge_deepseek.py
+```
+
+Snapshot: `evidence/deepseek_math_cache_reproduction.json`. Findings are EBR_020 to EBR_022 in [CLAIM_TABLE.md](CLAIM_TABLE.md): one key for two different formulas, results that differ from arithmetic outside the three demo inputs, and text that describes behavior the code does not have. The text's NCM reading repeats two points the [NCM audit](audit/ncm-audit.md) already corrects: the name ("nested codebook model"; NCM is Next-Concept Modeling), and "Nested Dropout forces coarse levels to stand alone" (it trains kept prefixes). Its proposed next test, dropping level 2 and reconstructing from levels 1 and 3, asks for what nested dropout does not train. The bond-graph reading is subject to the open "Physical reading" gap in [RESEARCH_GAPS.md](RESEARCH_GAPS.md).
+
+Usable, PROPOSED and not built: a structural cache needs a key that is injective on the formulas it stores, checked by a fixture that two distinct formulas never share a key and that every hit equals fresh evaluation, before any lookup is trusted. A parser (`ast`) and exact arithmetic (`fractions`, `decimal`) are in the standard library.
+
