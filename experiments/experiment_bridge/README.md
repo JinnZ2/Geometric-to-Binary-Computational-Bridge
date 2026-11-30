@@ -99,3 +99,7 @@ Snapshot: `evidence/deepseek_math_cache_reproduction.json`. Findings are EBR_020
 
 Usable, PROPOSED and not built: a structural cache needs a key that is injective on the formulas it stores, checked by a fixture that two distinct formulas never share a key and that every hit equals fresh evaluation, before any lookup is trusted. A parser (`ast`) and exact arithmetic (`fractions`, `decimal`) are in the standard library.
 
+
+## Subsequent tool — resume bench (T5)
+
+Note 2026-11-30, after the DeepSeek specimen: [snapshot/RESUME_BENCH.md](snapshot/RESUME_BENCH.md) runs a resume from a saved state at 1 to 17 digits of stored precision. It records where each resume stops matching the uninterrupted run, and the size of the saved state next to whatever regenerates it. There are five systems: a Fibonacci word, two RK4 ODEs, the DeepSeek key read as a summary, and Kimi's Q1 tesseract angles, read from explorative-math by commit. The page states its scope, what it connects to, where it came from and where it could merge. Findings are EBR_023 to EBR_027. The tool is PROPOSED, and its settings are its own choices.

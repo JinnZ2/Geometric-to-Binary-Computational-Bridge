@@ -62,3 +62,7 @@ fib::random_access_work_ratio    CONTEXT_FREE_EXACT   ALLOWED   ALLOWED   ALLOWE
   is never assumed.
 
 Observer slots: human_interest null, ai_interest null.
+
+## Subsequent tool — T5 resume bench
+
+Note 2026-11-30, Perplexity: [RESUME_BENCH.md](RESUME_BENCH.md) adds `resume_bench.py`, which runs the resumes T4 only decides on. It measures where each one breaks across stored precision and horizon, and how big the saved state is next to its generator. It feeds T4 a measured growth. T4 and its record are unchanged.
