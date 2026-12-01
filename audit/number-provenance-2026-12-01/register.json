@@ -15,7 +15,12 @@
    "values": 0,
    "files": 0
   },
-  "values_edited": 0
+  "values_edited": 0,
+  "efficiency_scope_missing": 0,
+  "slots_added_2026_12_01": [
+   "boundary",
+   "environment_window"
+  ]
  },
  "rows": [
   {
@@ -37,7 +42,9 @@
    "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
    "reviewer": null,
    "review_outcome": null,
-   "status": "PROPOSED"
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
   },
   {
    "id": "NP-002",
@@ -58,7 +65,9 @@
    "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
    "reviewer": null,
    "review_outcome": null,
-   "status": "PROPOSED"
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
   },
   {
    "id": "NP-003",
@@ -79,7 +88,9 @@
    "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
    "reviewer": null,
    "review_outcome": null,
-   "status": "PROPOSED"
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
   },
   {
    "id": "NP-004",
@@ -100,7 +111,9 @@
    "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
    "reviewer": null,
    "review_outcome": null,
-   "status": "PROPOSED"
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
   },
   {
    "id": "NP-005",
@@ -121,7 +134,9 @@
    "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
    "reviewer": null,
    "review_outcome": null,
-   "status": "PROPOSED"
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
   },
   {
    "id": "NP-006",
@@ -142,7 +157,9 @@
    "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
    "reviewer": null,
    "review_outcome": null,
-   "status": "PROPOSED"
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
   },
   {
    "id": "NP-007",
@@ -163,7 +180,9 @@
    "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
    "reviewer": null,
    "review_outcome": null,
-   "status": "PROPOSED"
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
   },
   {
    "id": "NP-008",
@@ -184,7 +203,9 @@
    "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
    "reviewer": null,
    "review_outcome": null,
-   "status": "PROPOSED"
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
   },
   {
    "id": "NP-009",
@@ -205,7 +226,9 @@
    "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
    "reviewer": null,
    "review_outcome": null,
-   "status": "PROPOSED"
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
   },
   {
    "id": "NP-010",
@@ -226,7 +249,9 @@
    "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
    "reviewer": null,
    "review_outcome": null,
-   "status": "PROPOSED"
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
   },
   {
    "id": "NP-011",
@@ -247,7 +272,9 @@
    "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
    "reviewer": null,
    "review_outcome": null,
-   "status": "PROPOSED"
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
   }
  ],
  "computed_output_files": {}
