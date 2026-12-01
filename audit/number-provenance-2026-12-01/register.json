@@ -1,0 +1,281 @@
+{
+ "summary": {
+  "repo": "JinnZ2/Geometric-to-Binary-Computational-Bridge",
+  "base_commit": "eb6a366e5b041717a057cedcacdaeba182a5598b",
+  "date": "2026-12-01",
+  "scanner": "numcheck.py (copy in JinnZ2/Living-Intelligence-Database audit/number-provenance-2026-12-01)",
+  "status": "PROPOSED",
+  "counts": {
+   "UNSOURCED": 11
+  },
+  "kind_hint_counts": {
+   "CLAIM_VALUE": 11
+  },
+  "computed_output_excluded": {
+   "values": 0,
+   "files": 0
+  },
+  "values_edited": 0,
+  "efficiency_scope_missing": 0,
+  "slots_added_2026_12_01": [
+   "boundary",
+   "environment_window"
+  ]
+ },
+ "rows": [
+  {
+   "id": "NP-001",
+   "file": "experiments/experiment_bridge/evidence/kimi_reproduction.json",
+   "json_path": "main_runs[0].record.train.codepath_collision_rate",
+   "value": 0.028000000000000025,
+   "candidate_class": "UNSOURCED",
+   "signals": [
+    "PRECISION_EXCESS"
+   ],
+   "kind_hint": "CLAIM_VALUE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
+  },
+  {
+   "id": "NP-002",
+   "file": "experiments/experiment_bridge/evidence/kimi_reproduction.json",
+   "json_path": "main_runs[0].record.held_out.codepath_collision_rate",
+   "value": 0.015000000000000013,
+   "candidate_class": "UNSOURCED",
+   "signals": [
+    "PRECISION_EXCESS"
+   ],
+   "kind_hint": "CLAIM_VALUE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
+  },
+  {
+   "id": "NP-003",
+   "file": "experiments/experiment_bridge/evidence/kimi_reproduction.json",
+   "json_path": "main_runs[1].record.train.codepath_collision_rate",
+   "value": 0.028000000000000025,
+   "candidate_class": "UNSOURCED",
+   "signals": [
+    "PRECISION_EXCESS"
+   ],
+   "kind_hint": "CLAIM_VALUE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
+  },
+  {
+   "id": "NP-004",
+   "file": "experiments/experiment_bridge/evidence/kimi_reproduction.json",
+   "json_path": "main_runs[1].record.held_out.codepath_collision_rate",
+   "value": 0.015000000000000013,
+   "candidate_class": "UNSOURCED",
+   "signals": [
+    "PRECISION_EXCESS"
+   ],
+   "kind_hint": "CLAIM_VALUE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
+  },
+  {
+   "id": "NP-005",
+   "file": "experiments/experiment_bridge/evidence/kimi_round2_as_received/toy_rvq_orthogonal_seed0.json",
+   "json_path": "train.codepath_collision_rate",
+   "value": 0.028000000000000025,
+   "candidate_class": "UNSOURCED",
+   "signals": [
+    "PRECISION_EXCESS"
+   ],
+   "kind_hint": "CLAIM_VALUE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
+  },
+  {
+   "id": "NP-006",
+   "file": "experiments/experiment_bridge/evidence/kimi_round2_as_received/toy_rvq_orthogonal_seed0.json",
+   "json_path": "held_out.codepath_collision_rate",
+   "value": 0.015000000000000013,
+   "candidate_class": "UNSOURCED",
+   "signals": [
+    "PRECISION_EXCESS"
+   ],
+   "kind_hint": "CLAIM_VALUE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
+  },
+  {
+   "id": "NP-007",
+   "file": "experiments/experiment_bridge/evidence/kimi_round2_as_received/toy_rvq_void_v2_seed0.json",
+   "json_path": "train.codepath_collision_rate",
+   "value": 0.028000000000000025,
+   "candidate_class": "UNSOURCED",
+   "signals": [
+    "PRECISION_EXCESS"
+   ],
+   "kind_hint": "CLAIM_VALUE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
+  },
+  {
+   "id": "NP-008",
+   "file": "experiments/experiment_bridge/evidence/kimi_round2_as_received/toy_rvq_void_v2_seed0.json",
+   "json_path": "held_out.codepath_collision_rate",
+   "value": 0.015000000000000013,
+   "candidate_class": "UNSOURCED",
+   "signals": [
+    "PRECISION_EXCESS"
+   ],
+   "kind_hint": "CLAIM_VALUE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
+  },
+  {
+   "id": "NP-009",
+   "file": "experiments/experiment_bridge/evidence/kimi_round2_as_received/toy_rvq_void_v2_seed0.json",
+   "json_path": "ungated_control.train.codepath_collision_rate",
+   "value": 0.028000000000000025,
+   "candidate_class": "UNSOURCED",
+   "signals": [
+    "PRECISION_EXCESS"
+   ],
+   "kind_hint": "CLAIM_VALUE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
+  },
+  {
+   "id": "NP-010",
+   "file": "experiments/experiment_bridge/evidence/kimi_as_received/toy_rvq_void_seed0.json",
+   "json_path": "train.codepath_collision_rate",
+   "value": 0.028000000000000025,
+   "candidate_class": "UNSOURCED",
+   "signals": [
+    "PRECISION_EXCESS"
+   ],
+   "kind_hint": "CLAIM_VALUE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
+  },
+  {
+   "id": "NP-011",
+   "file": "experiments/experiment_bridge/evidence/kimi_as_received/toy_rvq_void_seed0.json",
+   "json_path": "held_out.codepath_collision_rate",
+   "value": 0.015000000000000013,
+   "candidate_class": "UNSOURCED",
+   "signals": [
+    "PRECISION_EXCESS"
+   ],
+   "kind_hint": "CLAIM_VALUE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
+  }
+ ],
+ "computed_output_files": {}
+}
