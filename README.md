@@ -374,3 +374,10 @@ See `ARCHITECTURE.md` for how this repo couples to each of them.
 ## Experiment bridge notebook
 
 Note 2026-11-17: [experiments/experiment_bridge/](experiments/experiment_bridge/README.md) preserves incoming NCM/Lojban/COBOL working notes, the semantic reference, and Kimi's toy RVQ archive beside a reproducible audit. It is an experimental nonphysical bookkeeping bench, not a new registered substrate or a production semantic adapter. See its [audit and usable-core findings](experiments/experiment_bridge/AUDIT.md); originals and incorrect examples remain unchanged for comparison.
+
+
+<!-- independent-audit-project-v0.1 -->
+## Independent audit project
+
+Note 2026-12-01: This repository is linked to the [Independent Code Audit, Anchor Resilience and Historical Precedence Protocol v0.1](https://github.com/JinnZ2/JinnZ2/blob/main/AUDIT_PROTOCOL.md) — **PROPOSED**. See the [oldest-first progress list](https://github.com/JinnZ2/JinnZ2/blob/main/audit/REPOSITORY_STATUS.md) and [this repository’s current state](audit/PROJECT_STATUS.json). Publication is not audit completion or independent verification; original artifacts and registered baseline history remain intact.
+<!-- /independent-audit-project-v0.1 -->
