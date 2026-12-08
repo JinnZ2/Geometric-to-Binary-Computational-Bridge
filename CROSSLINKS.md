@@ -104,7 +104,7 @@ Two artifacts already cross:
 |---|---|---|
 | `integrations/gods-eye-view/06-feed-integrity/feed_state_epistemology.py` | GEV → here | a port of `src/data/manager.js: layerFeedState()` joined to `sensing/processing/epi_classifier.py`'s four grades, tested against the cases GEV ships |
 | `docs/INTEGRATION_AVENUES.md` (in the fork) | here → GEV | a VIEW rendered by `crosslinks.py gev-view`; the folders here stay the authority |
-| `src/data/labelArbiterNull.test.mjs` (fork branch `claude/cross-domain-search-integration-ybb2ik`, unmerged) | here → GEV | av-det-1: `repo_guard`'s null harness applied to the label-arbiter weights; measured 2026-09-16, both halves pinned; STALE against GEV 8be7b7b (`ALLOCATION_WEIGHTED` no longer exported), re-measure before citing |
+| `src/data/labelArbiterNull.test.mjs` (in the fork, main) | here → GEV | av-det-1: `repo_guard`'s null harness applied to the label-arbiter weights; first measured 2026-09-16, ported and re-measured 2026-12-07 against GEV 8be7b7b (altitude-curve weights now decide 8-26% of labels; not inert), both halves pinned |
 | `integrations/gods-eye-view/04-mobility-transport/coast_divergence.py` | GEV → here | av-mob-1: ports of `motionModel.js` coast kinematics + a recorder and a divergence-vs-horizon measurement; harness self-tested, measurement unrun |
 
 ### Reciprocal pointer for the fork side

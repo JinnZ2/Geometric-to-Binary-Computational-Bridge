@@ -483,7 +483,7 @@
     "src/renderGovernor.js",
     "src/overlays/worldOverlayAllocation.worker.mjs",
     "scripts/track-regression.mjs",
-    "src/data/labelArbiter.js"
+    "src/data/labelArbiterNull.test.mjs"
    ],
    "bridge_paths": [
     "experiments/silicon_speculative/topological_pin.py",
@@ -510,7 +510,7 @@
      "title": "Null harness on allocateLayerQuotas layerWeights",
      "direction": "bridge->gev",
      "cost": "trivial",
-     "status": "MEASURED 2026-09-16 against GEV of that date (harness on the fork's unmerged branch claude/cross-domain-search-integration-ybb2ik, 48affb3): random weights in [0.5, 2] reproduce the shipped allocation 18-31% of the time at capacities 16-128 (not the 77% AISS shape), and the shipped weights move ~3% of labels against flat weights (0.45 of 16, 1.84 of 64). Reading: load-bearing and small, a tiebreak on top of sqrt(count). Both halves pinned. STALE against GEV 8be7b7b (fork synced 2026-12-07): the arbiter API changed (ALLOCATION_WEIGHTED removed), the harness does not run; re-measure before citing"
+     "status": "RE-MEASURED 2026-12-07 against GEV 8be7b7b, src/data/labelArbiterNull.test.mjs on the fork's main (port of the 2026-09-16 harness, 48affb3, which never reached main): weights are now altitude curves (layerWeightFor, 0.05..1.9) under w*log2(1+count) with a floor for w >= 0.5. Not inert: noise in [0.5, 2] reproduces the shipped allocation 10-31% of the time across the seven anchor altitudes and capacities 16-128. Decisive share grew: shipped weights move 8-9% of labels against flat at 3-20 km and 15-26% from 75 km up (September: ~3%). The table is now a policy; pins re-set to the measured bands. Scale invariance is gone by design (the 0.5 floor reads the absolute weight: x3.7 changed 57 of 200 allocations). Previous reading (2026-09-16, flat table, sqrt(count)): 18-31% reproduce, ~3% moved, kept as history."
     },
     {
      "id": "av-det-2",
