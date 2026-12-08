@@ -771,16 +771,18 @@ integrations/gods-eye-view/     Integration map with the gods-eye-view fork (liv
                                 every one naming what would make it FAIL; sibling links reciprocal;
                                 fieldlink mounts as the third axis. crosslinks.py is the guard.
                                 Ships two artifacts: 06-feed-integrity/feed_state_epistemology.py
-                                (GEV's six feed states joined to the four epistemology grades, with
-                                a tested port of layerFeedState) and 05-infrastructure/consent.json
+                                (GEV's seven feed states, `partial` added upstream at 8be7b7b, joined to
+                                the four epistemology grades, with a tested port of layerFeedState) and 05-infrastructure/consent.json
                                 (per-pack licence records; the CC BY-NC-SA cables pack has no mount). <!-- licence-ref: external, gods-eye-view data pack -->
                                 04-mobility-transport/coast_divergence.py is the av-mob-1 harness
                                 (coast error vs coast time, p90 widening rate in m/s): ports of GEV's
                                 coast kinematics, a fetch recorder for OpenSky/adsb.lol, self-tested
                                 on great-circle synthetics; the measurement on real fixes is UNRUN
-                                because both feeds were unreachable from the session. av-det-1 was
-                                measured in the fork (src/data/labelArbiterNull.test.mjs): the label
-                                weights are not flat and move ~3% of labels, both halves pinned.
+                                because both feeds were unreachable from the session. av-det-1 is
+                                measured in the fork (src/data/labelArbiterNull.test.mjs, on main since
+                                2026-12-07, re-measured against GEV 8be7b7b): the altitude-curve label
+                                weights are not inert and move 8-26% of labels (~3% on the September
+                                flat table), both halves pinned.
 ```
 
 ---
