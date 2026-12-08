@@ -33,7 +33,7 @@
    "role": "adaptFirmsRecords(): FIRMS VIIRS l/n/h and MODIS 0..100 confidence -> 0..1; frp, brightness, day/night"
   },
   {
-   "path": "src/data/firmsHeatmap.js",
+   "path": "src/layers/firms/index.js",
    "role": "the fire layer's render path; 'local-firms' in analystEngine"
   },
   {

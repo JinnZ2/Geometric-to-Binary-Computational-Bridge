@@ -39,7 +39,7 @@
    "role": "Overpass allow-listed military=* within a 10 deg viewport; cached, may serve stale"
   },
   {
-   "path": "src/data/localGeojson.js",
+   "path": "src/data/localGeojsonCore.js",
    "role": "bundled GeoJSON loader shared by the local-* layers"
   },
   {

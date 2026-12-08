@@ -5,8 +5,9 @@ feed_state_epistemology.py -- av-fdi-1. The one table, and the precedence it mus
     python integrations/gods-eye-view/06-feed-integrity/feed_state_epistemology.py        # the table
     python integrations/gods-eye-view/06-feed-integrity/feed_state_epistemology.py json   # as JSON for a JS consumer
 
-GEV reduces a layer's getStats() to one of six feed states in
-`src/data/manager.js: layerFeedState()`. The bridge tags every Primitive
+GEV reduces a layer's getStats() to one of seven feed states in
+`src/data/feedState.js: layerFeedState()` (moved from src/data/manager.js upstream; `partial` added;
+GEV 8be7b7b, synced into the fork 2026-12-07). The bridge tags every Primitive
 with one of four epistemology grades in `sensing/processing/epi_classifier.py`.
 This module joins them.
 
@@ -15,6 +16,7 @@ This module joins them.
     nominal       -> measured    1.00
     stale         -> measured    1.00 - STALE_PENALTY   (age is a covariate, not a lie)
     degraded      -> measured    0.50                    (partial group failure; what arrived is real)
+    partial       -> measured    PARTIAL_CONF            (no error; coverage incomplete; what arrived is real; PLACEHOLDER)
     fallback      -> inferred    0.60                    (a different source stood in: adsb.lol regional, or a sim)
     loading       -> None                                (no reading yet)
     unavailable   -> None                                (no reading; never a zero)
@@ -30,6 +32,7 @@ source are both 'fallback' on the chip; only one of them was observed.
 PRECEDENCE
     `layer_feed_state()` is a line-for-line port of layerFeedState(). It is
     tested against the cases GEV ships in `src/data/manager.test.mjs`
+    and src/layers/rail/layerStats.test.mjs (partial)
     (tests/test_integration_crosslinks.py). If GEV changes its precedence
     the port drifts and the test says so; that is the contract.
 
@@ -47,14 +50,16 @@ MOCK_PENALTY = 0.40      # epi_classifier.ConfidenceFactors.mock_penalty
 STALE_PENALTY = 0.25     # PLACEHOLDER pending av-fdi-4
 DEGRADED_CONF = 0.50
 FALLBACK_CONF = 0.60
+PARTIAL_CONF = 0.50      # PLACEHOLDER: set equal to DEGRADED_CONF until a partial feed's coverage is measured
 
-FEED_STATES = ("nominal", "loading", "degraded", "stale", "fallback", "unavailable")
+FEED_STATES = ("nominal", "loading", "degraded", "stale", "partial", "fallback", "unavailable")
 EPISTEMOLOGY = ("measured", "inferred", "derived", "asserted")
 
 TABLE = {
     "nominal":     ("measured", 1.0),
     "stale":       ("measured", round(1.0 - STALE_PENALTY, 3)),
     "degraded":    ("measured", DEGRADED_CONF),
+    "partial":     ("measured", PARTIAL_CONF),
     "fallback":    ("inferred", FALLBACK_CONF),
     "loading":     (None, None),
     "unavailable": (None, None),
@@ -73,7 +78,7 @@ def _truthy(v) -> bool:
 
 
 def layer_feed_state(stats: dict | None = None) -> str:
-    """Port of src/data/manager.js layerFeedState(). Same precedence, same six values."""
+    """Port of src/data/feedState.js layerFeedState() (GEV 8be7b7b). Same precedence, same seven values."""
     s = stats or {}
     status = s["status"].lower() if isinstance(s.get("status"), str) else ""
     source = f"{s.get('source') or ''} {s.get('coverage') or ''}"
@@ -99,6 +104,8 @@ def layer_feed_state(stats: dict | None = None) -> str:
     if (_truthy(s.get("degraded")) or _truthy(presented_error)
             or s.get("unavailable") is True or s.get("available") is False):
         return "degraded"
+    if s.get("partial") is True:
+        return "partial"
     return "nominal"
 
 
@@ -119,7 +126,7 @@ def as_json() -> str:
                                  for k, v in TABLE.items()},
                        "sim": {"epistemology": SIM_ROW[0], "confidence_cap": SIM_ROW[1]},
                        "penalties": {"mock": MOCK_PENALTY, "stale": STALE_PENALTY,
-                                     "stale_is_placeholder": True}},
+                                     "stale_is_placeholder": True, "partial_is_placeholder": True}},
                       indent=1) + "\n"
 
 

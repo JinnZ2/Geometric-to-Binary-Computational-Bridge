@@ -26,8 +26,8 @@
    "role": "twoline2satrec/propagate from satellite.js; ISS overlay; dense catalog modes; tracked refresh"
   },
   {
-   "path": "src/data/issPass.js",
-   "role": "findNextIssPass(): look angles, next pass above min elevation"
+   "path": "src/data/satellitePass.js",
+   "role": "lookAnglesAt(): look angles for an observer; findNextIssPass() is gone upstream (NOT_FOUND at 8be7b7b), next-pass search not located"
   },
   {
    "path": "src/data/rocketLaunches.js",

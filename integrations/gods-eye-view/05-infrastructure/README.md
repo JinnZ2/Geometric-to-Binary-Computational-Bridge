@@ -38,7 +38,7 @@ GEV (https://github.com/JinnZ2/gods-eye-view-fork)
 | `src/data/local_data/dams/README.md` | 704 OSM/OpenInfraMap polygons (ODbL) |
 | `src/data/local_data/telegeography_submarine_cables/README.md` | 712 cables + 1,917 landing points, CC BY-NC-SA 3.0: bundled with a carve-out, removed for commercial use |
 | `src/data/militaryInstallations.js` | Overpass allow-listed military=* within a 10 deg viewport; cached, may serve stale |
-| `src/data/localGeojson.js` | bundled GeoJSON loader shared by the local-* layers |
+| `src/data/localGeojsonCore.js` | bundled GeoJSON loader shared by the local-* layers |
 | `docs/CURRENT-STATE.md` | the INFRASTRUCTURE tile was cut: 5,700 entities on a full-earth view took the frame rate with them |
 
 Bridge (this repo)
