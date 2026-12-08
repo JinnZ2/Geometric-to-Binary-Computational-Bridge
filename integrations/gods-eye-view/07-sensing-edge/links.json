@@ -32,8 +32,8 @@
    "role": "Radio Browser directory: internet streams played directly by the browser; station tags, not RF"
   },
   {
-   "path": "config/cctv_sources.shinjuku.json",
-   "role": "the camera pack schema: lat, lon, headingDeg, pitchDeg, fovDeg, rangeM, mountHeightM, license"
+   "path": "config/cctv_sources.tallinn.json",
+   "role": "the camera pack schema: lat, lon, headingDeg, pitchDeg, fovDeg, rangeM, mountHeightM, license (shinjuku pack removed upstream; tallinn carries the same fields)"
   },
   {
    "path": "SECURITY.md",

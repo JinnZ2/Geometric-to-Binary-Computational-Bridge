@@ -38,7 +38,7 @@ GEV (https://github.com/JinnZ2/gods-eye-view-fork)
 |---|---|
 | `src/weatherEffectsMath.js` | deriveWeatherEffectProfile(): WMO code selects the family, observations bound strength; missing weather fails clear |
 | `src/data/firmsAdapt.js` | adaptFirmsRecords(): FIRMS VIIRS l/n/h and MODIS 0..100 confidence -> 0..1; frp, brightness, day/night |
-| `src/data/firmsHeatmap.js` | the fire layer's render path; 'local-firms' in analystEngine |
+| `src/layers/firms/index.js` | the fire layer's render path; 'local-firms' in analystEngine |
 | `src/styles/thermal.js` | the FLIR look: a GLSL post-process over RGB imagery. Not thermal data. See interference |
 | `DATA_SOURCES.md` | licence carve-outs per feed; the shape the bridge's .fieldlink.json consent field mirrors |
 

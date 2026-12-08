@@ -34,7 +34,7 @@
    "role": "OpenSky primary; adsb.lol regional fallback with provenance in stats"
   },
   {
-   "path": "src/data/aisWatchdog.js",
+   "path": "server/providers/vessels/ais-watchdog.js",
    "role": "AIS stream liveness"
   },
   {

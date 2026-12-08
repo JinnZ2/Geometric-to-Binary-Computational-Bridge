@@ -36,9 +36,9 @@ GEV (https://github.com/JinnZ2/gods-eye-view-fork)
 
 | file | role |
 |---|---|
-| `src/data/earthquakes.js` | USGS all_day.geojson poll, M2.5+, depth bands <70/<300 km, static ellipse axes (measured 32.4 -> 1.4 ms/frame) |
+| `src/layers/earthquakes/index.js` | USGS all_day.geojson poll, M2.5+, depth bands <70/<300 km, static ellipse axes (measured 32.4 -> 1.4 ms/frame) |
 | `src/data/analystEngine.js` | earthquakes: numeric [magnitude, depthKm], text [place]; spoken queries over the loaded records |
-| `src/data/manager.js` | layerFeedState(): the six-value feed state every layer reports through |
+| `src/data/feedState.js` | layerFeedState(): the seven-value feed state every layer reports through |
 
 Bridge (this repo)
 

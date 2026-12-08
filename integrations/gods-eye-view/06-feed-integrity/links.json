@@ -23,8 +23,8 @@
  },
  "gev": [
   {
-   "path": "src/data/manager.js",
-   "role": "layerFeedState(): nominal | loading | degraded | stale | fallback | unavailable; guidance states never read DEGRADED"
+   "path": "src/data/feedState.js",
+   "role": "layerFeedState(): nominal | loading | degraded | stale | partial | fallback | unavailable; guidance states never read DEGRADED"
   },
   {
    "path": "src/data/retryableLoad.js",
@@ -43,7 +43,7 @@
    "role": "deterministic harness: synthetic feeds, invariants that must hold"
   },
   {
-   "path": "src/data/aisWatchdog.js",
+   "path": "server/providers/vessels/ais-watchdog.js",
    "role": "liveness of a websocket stream"
   }
  ],

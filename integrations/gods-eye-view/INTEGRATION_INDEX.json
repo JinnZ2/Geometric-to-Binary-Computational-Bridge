@@ -22,9 +22,9 @@
    "title": "Geo-seismic: USGS quakes on the globe, IRIS seismo-acoustics in the bridge",
    "shape": "Point-process transducer (USGS) -> band claim -> residual router. The globe shows every event; nothing tests a rate.",
    "gev_paths": [
-    "src/data/earthquakes.js",
+    "src/layers/earthquakes/index.js",
     "src/data/analystEngine.js",
-    "src/data/manager.js"
+    "src/data/feedState.js"
    ],
    "bridge_paths": [
     "Hurricane/seismo_fetch.py",
@@ -72,7 +72,7 @@
    "gev_paths": [
     "src/weatherEffectsMath.js",
     "src/data/firmsAdapt.js",
-    "src/data/firmsHeatmap.js",
+    "src/layers/firms/index.js",
     "src/styles/thermal.js",
     "DATA_SOURCES.md"
    ],
@@ -130,7 +130,7 @@
    "shape": "TLE -> SGP4 -> position is a forecast whose error grows with epoch age. GEV draws it; the bridge has the potential-energy encoder and a drift detector but no orbit.",
    "gev_paths": [
     "src/data/satellites.js",
-    "src/data/issPass.js",
+    "src/data/satellitePass.js",
     "src/data/rocketLaunches.js",
     "src/data/geoid.js",
     "src/celestialRing.js"
@@ -187,7 +187,7 @@
     "src/data/motionModel.js",
     "src/data/routePlausible.js",
     "src/data/flights.js",
-    "src/data/aisWatchdog.js",
+    "server/providers/vessels/ais-watchdog.js",
     "src/data/traffic.js",
     "scripts/track-regression.mjs"
    ],
@@ -248,7 +248,7 @@
     "src/data/local_data/dams/README.md",
     "src/data/local_data/telegeography_submarine_cables/README.md",
     "src/data/militaryInstallations.js",
-    "src/data/localGeojson.js",
+    "src/data/localGeojsonCore.js",
     "docs/CURRENT-STATE.md"
    ],
    "bridge_paths": [
@@ -298,12 +298,12 @@
    "title": "Feed integrity: GEV's six feed states and serve-stale caches; the bridge's epistemology grades, drift detector and instrument route",
    "shape": "Both repos already refuse to render a dead channel as healthy. They do it in two vocabularies. One table joins them.",
    "gev_paths": [
-    "src/data/manager.js",
+    "src/data/feedState.js",
     "src/data/retryableLoad.js",
     "src/data/adsbLolFallback.js",
     "CHANGELOG.md",
     "scripts/track-regression.mjs",
-    "src/data/aisWatchdog.js"
+    "server/providers/vessels/ais-watchdog.js"
    ],
    "bridge_paths": [
     "sensing/processing/epi_classifier.py",
@@ -364,7 +364,7 @@
    "gev_paths": [
     "src/data/cctv.js",
     "src/data/radio.js",
-    "config/cctv_sources.shinjuku.json",
+    "config/cctv_sources.tallinn.json",
     "SECURITY.md"
    ],
    "bridge_paths": [
@@ -483,7 +483,7 @@
     "src/renderGovernor.js",
     "src/overlays/worldOverlayAllocation.worker.mjs",
     "scripts/track-regression.mjs",
-    "src/data/labelArbiterNull.test.mjs"
+    "src/data/labelArbiter.js"
    ],
    "bridge_paths": [
     "experiments/silicon_speculative/topological_pin.py",
@@ -510,7 +510,7 @@
      "title": "Null harness on allocateLayerQuotas layerWeights",
      "direction": "bridge->gev",
      "cost": "trivial",
-     "status": "MEASURED 2026-09-16, src/data/labelArbiterNull.test.mjs in the fork: random weights in [0.5, 2] reproduce the shipped allocation 18-31% of the time at capacities 16-128 (not the 77% AISS shape), and the shipped weights move ~3% of labels against flat weights (0.45 of 16, 1.84 of 64). Reading: load-bearing and small, a tiebreak on top of sqrt(count). Both halves pinned."
+     "status": "MEASURED 2026-09-16 against GEV of that date (harness on the fork's unmerged branch claude/cross-domain-search-integration-ybb2ik, 48affb3): random weights in [0.5, 2] reproduce the shipped allocation 18-31% of the time at capacities 16-128 (not the 77% AISS shape), and the shipped weights move ~3% of labels against flat weights (0.45 of 16, 1.84 of 64). Reading: load-bearing and small, a tiebreak on top of sqrt(count). Both halves pinned. STALE against GEV 8be7b7b (fork synced 2026-12-07): the arbiter API changed (ALLOCATION_WEIGHTED removed), the harness does not run; re-measure before citing"
     },
     {
      "id": "av-det-2",
@@ -598,7 +598,7 @@
     "src/overlays/worldOverlayTokens.js",
     "src/data/trailRenderer.js",
     "src/styles/surveillance.js",
-    "src/data/firmsHeatmap.js"
+    "src/layers/firms/index.js"
    ],
    "bridge_paths": [
     "Front end/solver.js",

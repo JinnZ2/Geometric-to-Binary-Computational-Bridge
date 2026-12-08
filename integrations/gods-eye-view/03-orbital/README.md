@@ -34,7 +34,7 @@ GEV (https://github.com/JinnZ2/gods-eye-view-fork)
 | file | role |
 |---|---|
 | `src/data/satellites.js` | twoline2satrec/propagate from satellite.js; ISS overlay; dense catalog modes; tracked refresh |
-| `src/data/issPass.js` | findNextIssPass(): look angles, next pass above min elevation |
+| `src/data/satellitePass.js` | lookAnglesAt(): look angles for an observer; findNextIssPass() is gone upstream (NOT_FOUND at 8be7b7b), next-pass search not located |
 | `src/data/rocketLaunches.js` | Launch Library 2 rolling 30-day; failed launches get no fallback orbit |
 | `src/data/geoid.js` | EGM96 undulation N: h = H + N, the datum every altitude in the app passes through |
 | `src/celestialRing.js` | celestial directions projected into the camera plane |

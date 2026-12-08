@@ -39,7 +39,7 @@
    "role": "post-process shader pattern (NVG); thermal.js, noir.js, retro.js, snow.js share it"
   },
   {
-   "path": "src/data/firmsHeatmap.js",
+   "path": "src/layers/firms/index.js",
    "role": "the one scalar-field render in GEV today"
   }
  ],

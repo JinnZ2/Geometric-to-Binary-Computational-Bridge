@@ -37,7 +37,7 @@ GEV (https://github.com/JinnZ2/gods-eye-view-fork)
 |---|---|
 | `src/data/cctv.js` | server-registered camera URLs only; v2 calibration with provenance; viewshed; city packs |
 | `src/data/radio.js` | Radio Browser directory: internet streams played directly by the browser; station tags, not RF |
-| `config/cctv_sources.shinjuku.json` | the camera pack schema: lat, lon, headingDeg, pitchDeg, fovDeg, rangeM, mountHeightM, license |
+| `config/cctv_sources.tallinn.json` | the camera pack schema: lat, lon, headingDeg, pitchDeg, fovDeg, rangeM, mountHeightM, license (shinjuku pack removed upstream; tallinn carries the same fields) |
 | `SECURITY.md` | the proxy fetches registered URLs only, never client-supplied ones |
 
 Bridge (this repo)

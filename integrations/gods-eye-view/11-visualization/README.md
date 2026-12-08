@@ -38,7 +38,7 @@ GEV (https://github.com/JinnZ2/gods-eye-view-fork)
 | `src/overlays/worldOverlayTokens.js` | overlay token vocabulary |
 | `src/data/trailRenderer.js` | one entity polyline per track; whole history at one alpha, dimmed behind geometry |
 | `src/styles/surveillance.js` | post-process shader pattern (NVG); thermal.js, noir.js, retro.js, snow.js share it |
-| `src/data/firmsHeatmap.js` | the one scalar-field render in GEV today |
+| `src/layers/firms/index.js` | the one scalar-field render in GEV today |
 
 Bridge (this repo)
 

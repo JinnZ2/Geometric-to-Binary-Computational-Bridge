@@ -34,12 +34,12 @@ GEV (https://github.com/JinnZ2/gods-eye-view-fork)
 
 | file | role |
 |---|---|
-| `src/data/manager.js` | layerFeedState(): nominal \| loading \| degraded \| stale \| fallback \| unavailable; guidance states never read DEGRADED |
+| `src/data/feedState.js` | layerFeedState(): nominal \| loading \| degraded \| stale \| partial \| fallback \| unavailable; guidance states never read DEGRADED |
 | `src/data/retryableLoad.js` | createRetryableLoader(): memoize success, rate-limit failure, 5 s doubling to 300 s |
 | `src/data/adsbLolFallback.js` | regional fallback with provenance surfaced in stats |
 | `CHANGELOG.md` | Overpass: a 406 refusal was cached to memory and disk and served as data for a month; fixed by rotating mirrors and never caching a refusal |
 | `scripts/track-regression.mjs` | deterministic harness: synthetic feeds, invariants that must hold |
-| `src/data/aisWatchdog.js` | liveness of a websocket stream |
+| `server/providers/vessels/ais-watchdog.js` | liveness of a websocket stream |
 
 Bridge (this repo)
 

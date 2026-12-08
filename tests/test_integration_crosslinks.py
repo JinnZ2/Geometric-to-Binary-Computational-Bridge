@@ -246,6 +246,8 @@ class TestIX6FeedStatePort(unittest.TestCase):
         ({"status": "zoom-in", "loading": True}, "loading"),
         ({"status": "unavailable", "error": "down"}, "unavailable"),
         ({"error": "boom"}, "unavailable"),
+        ({"count": 4, "partial": True, "lastUpdate": 1}, "partial"),          # GEV 8be7b7b: seventh state
+        ({"count": 4, "partial": True, "degraded": True, "lastUpdate": 1}, "degraded"),  # degraded outranks partial
     ]
 
     def test_shipped_cases(self):
@@ -256,8 +258,12 @@ class TestIX6FeedStatePort(unittest.TestCase):
         gev = CL.gev_root()
         if gev is None:
             self.skipTest("no GEV checkout")
-        with open(os.path.join(gev, "src", "data", "manager.test.mjs"), encoding="utf-8") as fh:
-            body = fh.read()
+        body = ""
+        for rel in (("src", "data", "manager.test.mjs"), ("src", "layers", "rail", "layerStats.test.mjs")):
+            path = os.path.join(gev, *rel)
+            if os.path.exists(path):          # the partial case ships in the rail suite (GEV 8be7b7b)
+                with open(path, encoding="utf-8") as fh:
+                    body += fh.read()
         for stats, want in self.SHIPPED:
             self.assertIn(f"'{want}'", body)
         self.assertGreaterEqual(body.count("layerFeedState("), len(self.SHIPPED))

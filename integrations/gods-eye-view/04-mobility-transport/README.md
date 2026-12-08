@@ -36,7 +36,7 @@ GEV (https://github.com/JinnZ2/gods-eye-view-fork)
 | `src/data/motionModel.js` | displayedKinematics, staleCoastLimitSeconds, synthesizeForwardKinematicsFix, corridorPathLatLon: coast between fixes |
 | `src/data/routePlausible.js` | crossTrackKm against origin/destination great circle |
 | `src/data/flights.js` | OpenSky primary; adsb.lol regional fallback with provenance in stats |
-| `src/data/aisWatchdog.js` | AIS stream liveness |
+| `server/providers/vessels/ais-watchdog.js` | AIS stream liveness |
 | `src/data/traffic.js` | simulated dots on OSM roads; TomTom flow tiles when keyed; mode: 'sim' reads as 'fallback' |
 | `scripts/track-regression.mjs` | four tracking invariants locked with synthetic feeds |
 
