@@ -566,3 +566,7 @@ For large swarms (n > 1000):
 - Use approximate network metrics
 - Apply interventions locally rather than globally
 - Trust emergence rather than controlling all pairs
+
+
+---
+2026-12-08: assessment model added in AISS/ASSESSMENT_PANEL.md (mixed panel: AI families, humans, living sensors; Test 5 observable). Owner G9 yes, voice 17:45. This file is unchanged above this line.
