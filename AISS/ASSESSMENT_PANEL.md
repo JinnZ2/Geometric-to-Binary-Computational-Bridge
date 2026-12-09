@@ -39,7 +39,8 @@ what is read:
 
 ## Still open
 
-- The 12 author questions from the Kimi read are unanswered: JinnZ2/JinnZ2 dispatch/returns/WO-GOVSTAGE-KIMI.
+- The 12 author questions from the Kimi read (JinnZ2/JinnZ2 dispatch/returns/WO-GOVSTAGE-KIMI): Q1 answered below; Q2-Q12 open.
+- Q1, what sets the Test 1-4 cut points (0.3, 0.2, 70%, 30%). Owner, voice 2026-12-08 19:01 CST: "It was both of our best guess at the time. My best guess at the words, my best guess at how to explain things, and the model's best guess at trying to interpret my words." So: stipulation, not calibration or convention; a joint translation-era guess. The concept was held in glyphs, shapes, fields and physics; the numbers came from putting it into English. Same reading as ai-human-audit-protocol THRESHOLD_PROVENANCE.md. Values kept; OPEN: engineer each cut from evidence (from the concept, not the old wording) and add a third state near each cut.
 - Test 5 and Test 6 still carry no cut point.
 - No phase placement of any current system is made here.
 - Channels for animal and plant readings on this question are not designed yet.
