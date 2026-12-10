@@ -15,10 +15,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "Silicon"))
 
 from magnetic_authority import (  # noqa: E402
     CHI_SI,
+    E_SI_110_PA,
+    E_SI_PA,
     GYRO_HZ_PER_T,
     MUB_EV,
     PI_11,
     PI_L_110,
+    PI_L_110_N,
     QE,
     XI_U_EV,
     arrhenius_lifetime,
@@ -362,14 +365,40 @@ class TestStrainChannel(unittest.TestCase):
     def test_gauge_factor_matches_the_audits_own_figure(self):
         """GF ~ 100 requires the <110> coefficient, not pi_11."""
         gf = piezoresistive_response(0.001)["gauge_factor"]
-        self.assertAlmostEqual(gf, 93.0, delta=3.0)
+        self.assertAlmostEqual(gf, 121.0, delta=3.0)
         self.assertLess(piezoresistive_response(0.001, pi_l=6e-11)["gauge_factor"],
-                        10.0)
+                        15.0)
 
     def test_response_at_a_realistic_strain(self):
         r = piezoresistive_response(0.001)
-        self.assertAlmostEqual(r["percent"], 9.3, delta=0.5)
+        self.assertAlmostEqual(r["percent"], 12.1, delta=0.5)
         self.assertFalse(r["fractures"])
+
+    def test_110_stress_meets_the_110_modulus(self):
+        """[corrected 2026-12-10] The <100> modulus with the <110> coefficient
+        gives 93, the <100>/<110> mix the coefficient fix already named."""
+        self.assertEqual(E_SI_110_PA, 169e9)
+        self.assertEqual(E_SI_PA, 130e9)
+        mixed = piezoresistive_response(0.001, youngs_pa=E_SI_PA)["gauge_factor"]
+        self.assertAlmostEqual(mixed, 93.3, delta=0.5)
+        self.assertGreater(piezoresistive_response(0.001)["gauge_factor"] / mixed, 1.29)
+
+    def test_n_type_reads_the_strain_with_the_opposite_sign(self):
+        """Carrier type is not free: n-type <110> gives GF about -53."""
+        self.assertAlmostEqual(PI_L_110_N / 1e-10, -3.12, delta=0.02)
+        r = piezoresistive_response(0.001, pi_l=PI_L_110_N)
+        self.assertAlmostEqual(r["gauge_factor"], -52.7, delta=1.0)
+        self.assertLess(r["dr_over_r"], 0.0)
+
+    def test_register_statement_is_self_consistent(self):
+        """GF x strain must equal the stated dR/R; 121 at 0.1% is 12%, not 9%."""
+        import json, os, re
+        here = os.path.dirname(os.path.abspath(__file__))
+        reg = json.load(open(os.path.join(here, "..", "CLAIMS_REGISTER.json")))
+        brg6 = [c for c in reg["claims"] if c["id"] == "BRG-6"][0]["statement"]
+        pct = float(re.search(r"dR/R about ([0-9.]+)%", brg6).group(1))
+        gf = float(re.search(r"gauge factor about ([0-9.]+)", brg6).group(1))
+        self.assertAlmostEqual(gf * 0.001 * 100, pct, delta=1.0)
 
     def test_one_percent_strain_is_flagged_as_fracture_range(self):
         r = piezoresistive_response(0.01)

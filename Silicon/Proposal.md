@@ -88,6 +88,8 @@
 > piezoresistance remains ~10⁴× better than any readout proposed across these
 > ten documents.
 >
+> **[corrected 2026-12-10]** The modulus was the same ⟨100⟩/⟨110⟩ mix one step later: π_l is the ⟨110⟩ coefficient, but GF was formed with E = 130 GPa, the ⟨100⟩ modulus. Uniaxial stress along ⟨110⟩ meets E⟨110⟩ = 169 GPa, so GF = 7.18e-10 × 169e9 = **121** and dR/R = **12.1 % at 0.1 %** (9.3 % is the ⟨100⟩-modulus figure). This holds for a **p-type** readout resistor; an n-type ⟨110⟩ resistor gives GF ≈ −53. `Silicon/magnetic_authority.py` PIEZO_NOTE has the arithmetic and sources.
+>
 > | ID | CLAIM | FALSIFIER | STATUS |
 > |---|---|---|---|
 > | **ER-1** | Er³⁺ T₂ at 300 K is ns-class, set by Orbach through low-lying CF levels; 166 ms is ~8 orders high | observable Er³⁺ EPR above ~30 K in any host | LIVE |
@@ -97,7 +99,7 @@
 > | **ER-5** | 2 % Ge cannot produce +1.2 % tensile strain; ~29 % is required | 1.2 % strain from a 2 % Ge buffer | DEAD |
 > | **ER-6** | a phonon bandgap cannot suppress dislocation nucleation; M–B is an energy balance | dislocation density <1e4 cm⁻² at 1.2 %, 50 nm, 1000 °C RTA | LIVE |
 > | **ER-7** | the stated implant doses give 20–80 at.%, not 1e17 cm⁻³ | SIMS showing 1e17 cm⁻³ from 5e16 cm⁻² | DEAD |
-> | **ER-8** | Si piezoresistance gives dR/R ≈ 9 % at 0.1 % strain, 300 K, no magnet, no spins | measured dR/R < 1 % at 0.1 % strain | LIVE **← RUN** |
+> | **ER-8** | Si piezoresistance gives dR/R ≈ 12 % at 0.1 % strain (p-type ⟨110⟩; was ≈ 9 % [corrected 2026-12-10]), 300 K, no magnet, no spins | measured dR/R < 1 % at 0.1 % strain | LIVE **← RUN** |
 >
 > **ER-2 is the one to check first, because it is free** — it decides whether the
 > flagship $10k experiment has a target, and the answer is a mass ratio you can

@@ -255,12 +255,13 @@
    "title": "Piezoresistive dR/R at 0.1% strain",
    "state": "OPEN",
    "kind": "BENCH",
-   "statement": "The strain channel that replaces every magnetic proposal predicts dR/R about 9% at 0.1% strain, gauge factor about 121 for pi_l along <110> paired with E<110> = 169 GPa.",
+   "statement": "The strain channel that replaces every magnetic proposal predicts dR/R about 12% at 0.1% strain, gauge factor about 121 for pi_l along <110> paired with E<110> = 169 GPa, for a p-type readout resistor. [corrected 2026-12-10: was \"about 9%\", the E<100> = 130 GPa figure; 121 x 0.1% = 12.1%.] The substrate spec (Magnetic-bridge.md) is intrinsic or light n-type, where an n-type <110> resistor gives about -53; which carrier the readout resistor is has not been stated.",
    "why_open": "A strain gauge and a four-point probe settle it. Unrun.",
    "would_count": [
     "Measured dR/R vs strain",
     "Extracted gauge factor with the crystal direction stated",
-    "Agreement or disagreement with 121"
+    "Agreement or disagreement with 121",
+  "The readout resistor's carrier type and doping stated (p-type predicts +121, n-type about -53)"
    ],
    "acceptance": {
     "needs_null": false,
