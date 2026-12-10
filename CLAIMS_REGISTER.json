@@ -331,7 +331,7 @@
   {
    "id": "BRG-6",
    "family": "BRG",
-   "statement": "piezoresistive readout gives dR/R about 9% at 0.1% strain, gauge factor about 121 along <110>",
+   "statement": "piezoresistive readout gives dR/R about 12% at 0.1% strain, gauge factor about 121 along <110> (p-type readout resistor, E<110> = 169 GPa); an n-type <110> resistor gives about -53",
    "status": "open",
    "names": "proposal",
    "source": "recorded"

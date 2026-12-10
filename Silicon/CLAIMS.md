@@ -14,7 +14,7 @@
 | BRG-3 | _no recorded statement_ | unregistered | - | PROSE | |
 | BRG-4 | _no recorded statement_ | unregistered | - | NAMED_IN_TEST | |
 | BRG-5 | _no recorded statement_ | unregistered | - | NAMED_IN_TEST | |
-| BRG-6 | piezoresistive readout gives dR/R about 9% at 0.1% strain, gauge factor about 121 along <110> | open | proposal | NAMED_IN_TEST |  |
+| BRG-6 | piezoresistive readout gives dR/R about 12% at 0.1% strain, gauge factor about 121 along <110> (p-type readout resistor, E<110> = 169 GPa); an n-type <110> resistor gives about -53 | open | proposal | NAMED_IN_TEST |  |
 | BRG-7 | _no recorded statement_ | unregistered | - | NAMED_IN_TEST | |
 
 ## EPG

@@ -387,8 +387,10 @@ class TestCrossModuleConsistency(unittest.TestCase):
         from magnetic_authority import PI_11, PI_L_110, piezoresistive_response
         self.assertAlmostEqual(PI_11, 6.6e-11, delta=1e-12)
         self.assertGreater(PI_L_110 / PI_11, 10.0)
+        # [corrected 2026-12-10] 121 with E<110> = 169 GPa; 93 was the <100>
+        # modulus paired with the <110> coefficient. See PIEZO_NOTE.
         self.assertAlmostEqual(piezoresistive_response(0.001)["gauge_factor"],
-                               93.0, delta=3.0)
+                               121.0, delta=3.0)
 
     def test_masses_table_matches_the_module_constant(self):
         self.assertEqual(MASSES_U["Er"], M_ER_U)

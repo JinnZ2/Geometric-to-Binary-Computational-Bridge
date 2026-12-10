@@ -48,6 +48,8 @@
 > magnitude only because a 12×-low coefficient was paired with a 10×-high
 > strain.
 >
+> **[corrected 2026-12-10]** The modulus was the same ⟨100⟩/⟨110⟩ mix one step later: π_l is the ⟨110⟩ coefficient, but GF was formed with E = 130 GPa, the ⟨100⟩ modulus. Uniaxial stress along ⟨110⟩ meets E⟨110⟩ = 169 GPa, so GF = 7.18e-10 × 169e9 = **121** and dR/R = **12.1 % at 0.1 %** (9.3 % is the ⟨100⟩-modulus figure). This holds for a **p-type** readout resistor; an n-type ⟨110⟩ resistor gives GF ≈ −53. `Silicon/magnetic_authority.py` PIEZO_NOTE has the arithmetic and sources.
+>
 > **KEEP AS-IS:** the `STATE_*` finite state machine, `BridgeCommand` /
 > `BridgeResponse`, the error code table, read → verify → retry(3) → mark
 > defective, the insight that the write path depends on starting state, the
@@ -61,7 +63,7 @@
 > | state variable | strain tensor | — |
 > | write | piezo / optomechanical | 0.1–1 ns |
 > | select | valley splitting, Ξ_u = 9.16 eV | 92 meV at 1 % strain, 9.2 meV at 0.1 % — vs 0.58 µeV from the legal coil, **authority ratio 1.6e4** |
-> | read (fast) | **piezoresistive** — the piece that was missing | GF ≈ 93, dR/R ≈ **9 % at 0.1 % strain**, electrical, ns, 300 K |
+> | read (fast) | **piezoresistive** — the piece that was missing | GF ≈ 121 (p-type, ⟨110⟩; was 93 [corrected]), dR/R ≈ **12 % at 0.1 % strain**, electrical, ns, 300 K |
 > | read (full frame) | polarized Raman, six ⟨110⟩ geometries | complete; ~ms |
 > | control layer | the FSM in this document, unchanged | — |
 >
@@ -86,7 +88,7 @@
 > | **BRG-3** | the [111] cross-check is an identity under the diagonal assumption and cannot detect off-diagonal error | the check detecting a nonzero off-diagonal component | DEAD |
 > | **BRG-4** | B_RF = 0.1 T at 10 GHz needs ~1e5× the 10 W budgeted | 0.1 T B1 achieved at <100 W | LIVE |
 > | **BRG-5** | transition frequency cannot serve as a static address because it is state-dependent | a fixed per-cell address frequency independent of state | LIVE |
-> | **BRG-6** | Si piezoresistive readout gives dR/R ≈ 9 % at 0.1 % strain, ns, 300 K | measured dR/R < 1 % at 0.1 % strain | LIVE **← RUN** |
+> | **BRG-6** | Si piezoresistive readout gives dR/R ≈ 12 % at 0.1 % strain (p-type ⟨110⟩; was ≈ 9 % [corrected]), ns, 300 K | measured dR/R < 1 % at 0.1 % strain | LIVE **← RUN** |
 > | **BRG-7** | 2 T + 100 ns slew + dB/B < 1e-5 are mutually exclusive | a system meeting all three simultaneously | DEAD |
 >
 > **BRG-6 is the one to run**, and it needs no magnet, no RF and no cleanroom:
@@ -489,6 +491,7 @@ Specification:
 - Crystal orientation: (100) surface, <111> growth preferred
 - Purity: 99.9999% (6N) or better
 - Doping: Intrinsic or light n-type (10¹⁴-10¹⁵ cm⁻³)
+  [open 2026-12-10] BRG-6's readout assumes a p-type ⟨110⟩ resistor (GF ≈ +121). On this substrate an n-type ⟨110⟩ resistor gives GF ≈ −53. The readout resistor's carrier type is not stated anywhere yet; see BRG-6 in `playground/OPEN_PROBLEMS.json`.
 - Diameter: 300mm (industry standard)
 - Thickness: 725 μm ± 20 μm
 

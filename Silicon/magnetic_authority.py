@@ -18,7 +18,8 @@ from typing import Dict, Optional
 
 __all__ = [
     "MU0", "KB", "MUB", "HBAR", "PLANCK", "QE", "MUB_EV", "GYRO_HZ_PER_T",
-    "CHI_SI", "XI_U_EV", "E_SI_PA", "PI_11", "PI_12", "PI_44", "PI_L_110",
+    "CHI_SI", "XI_U_EV", "E_SI_PA", "E_SI_110_PA", "PI_11", "PI_12", "PI_44", "PI_L_110",
+    "PI_N_11", "PI_N_12", "PI_N_44", "PI_L_110_N",
     "GRADIENT_NOTE", "PIEZO_NOTE",
     "cell_moment", "dipole_field", "readout_shortfall",
     "curie_susceptibility", "er_vs_host",
@@ -42,13 +43,25 @@ GYRO_HZ_PER_T = 2.0 * MUB / PLANCK  # 28.0 GHz/T, g = 2
 
 CHI_SI = -4.0e-6                    # Si volume susceptibility, diamagnetic
 XI_U_EV = 9.16                      # Si shear deformation potential, eV
-E_SI_PA = 130e9                     # Si Young's modulus, Pa
+E_SI_PA = 130e9                     # Si Young's modulus along <100>, Pa
+# Uniaxial stress along <110> meets the <110> modulus, not the <100> one.
+# E<100> = 130, E<110> = 169, E<111> = 188 GPa (Hopcroft, Nix & Kenny,
+# JMEMS 19(2):229, 2010; Wortman & Evans 1965). See PIEZO_NOTE.
+E_SI_110_PA = 169e9
 
 # Smith 1954 piezoresistive coefficients for p-type Si, Pa^-1.
 PI_11 = 6.6e-11
 PI_12 = -1.1e-11
 PI_44 = 138.1e-11
 PI_L_110 = (PI_11 + PI_12 + PI_44) / 2.0     # 7.18e-10, <110> longitudinal
+
+# Smith 1954 coefficients for n-type Si (11.7 ohm cm), Pa^-1. Same combination,
+# opposite sign: an n-type <110> resistor reads the strain with a negative
+# gauge factor at about half the magnitude.
+PI_N_11 = -102.2e-11
+PI_N_12 = 53.4e-11
+PI_N_44 = -13.6e-11
+PI_L_110_N = (PI_N_11 + PI_N_12 + PI_N_44) / 2.0   # -3.12e-10
 
 GRADIENT_NOTE = """\
 The audited figure for gradient addressing was 1.4 kHz of Zeeman offset across
@@ -76,7 +89,29 @@ Consequence for the recommendation, which strengthens: dR/R = GF * strain, so
 magnitude only because a 12x-low coefficient was paired with a 10x-high
 strain. Si fractures at 1-2% tensile and piezoresistance saturates well below
 that, so the defensible claim is dR/R ~ 9% at 0.1% strain -- a strain that is
-actually reachable."""
+actually reachable.
+
+[corrected 2026-12-10] The modulus was the same <100>/<110> mix one step
+later. pi_l above is the <110> coefficient, but GF was formed with
+E = 130 GPa, the <100> modulus. Uniaxial stress along <110> meets
+E<110> = 169 GPa: GF = 7.18e-10 * 169e9 = 121, so dR/R = 12.1% at 0.1% strain
+(121% at 1%, past fracture as before). The register already said 121 and
+playground/OPEN_PROBLEMS.json already named E<110> = 169 GPa; the code and the
+"about 9%" figure had not followed. 9.3% is the <100>-modulus number.
+
+Carrier type is not free. The coefficients above are p-type. Magnetic-bridge.md
+specifies the substrate as "Intrinsic or light n-type". An n-type <110>
+resistor gives pi_l = (-102.2 + 53.4 - 13.6)e-11 / 2 = -3.12e-10 Pa^-1,
+GF = -53: opposite sign, ~0.44x the magnitude. So BRG-6 holds for a p-type
+(e.g. boron-diffused) readout resistor along <110>; the documents do not yet
+say the readout resistor is p-type. That is open, not decided here.
+
+Scope: uniaxial stress along <110>, lightly doped Si at 300 K, Smith 1954
+coefficients. Doping and temperature move the coefficients: a four-point-bend
+thesis measured n-type pi_11 = -97, pi_12 = 43, pi_44 = -12 (e-11 Pa^-1) at
+N_D = 5.1e17 cm^-3, 30 C, against Smith's -102.2 / 53.4 / -13.6
+(https://core.ac.uk/download/13734153.pdf). A bench value somewhat below 121
+is expected before it is surprising."""
 
 
 # --------------------------------------------------------------------------
@@ -357,7 +392,7 @@ def valley_splitting_ev(strain: float, xi_u_ev: float = XI_U_EV) -> float:
 
 
 def piezoresistive_response(strain: float, pi_l: float = PI_L_110,
-                            youngs_pa: float = E_SI_PA) -> Dict[str, float]:
+                            youngs_pa: float = E_SI_110_PA) -> Dict[str, float]:
     """dR/R from strain via piezoresistance. See ``PIEZO_NOTE``.
 
     ``fractures`` flags strain at or beyond the ~1-2% tensile fracture range
