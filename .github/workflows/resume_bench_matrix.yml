@@ -1,0 +1,165 @@
+# .github/workflows/resume_bench_matrix.yml
+#
+# Cross-platform resume bench. The committed record
+# (experiments/experiment_bridge/snapshot/resume_bench_run.json) was
+# produced on one x86-64 Linux machine with CPython 3.14.8; there the
+# resume also held across CPython 3.10, 3.12 and a second 3.14 build.
+# This workflow re-runs the same bench on ARM runners, macOS (M1),
+# Windows, and PyPy, saving each run's full JSON output and console
+# log as an artifact so rows can be compared digit-for-digit against
+# the x86-64 Linux result.
+#
+# Nothing here compares the 17 digits: that comparison is a separate
+# step done from the artifacts after the runs finish, not something
+# this workflow does. This workflow only runs and records.
+#
+# Agent: Perplexity (GLM 5.3, orchestrated by Perplexity Computer).
+# Based-on: review by Claude on the bus, 2026-12-29 (CRLF reproduction,
+# em-root pin, EM_ROOT for tests, PyPy visibility).
+name: Resume bench matrix
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/experiment_bridge/snapshot/resume_bench.py'
+      - 'experiments/experiment_bridge/snapshot/RESUME_BENCH.md'
+      - 'tests/test_experiment_bridge_resume.py'
+      - '.github/workflows/resume_bench_matrix.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  resume-bench:
+    name: bench (${{ matrix.os }}, ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # CPython leg. 3.12 is one of the versions already matched on
+        # x86-64 Linux, so any difference here points at the platform,
+        # not the Python version.
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest, windows-11-arm]
+        python: ['3.12']
+    steps:
+      # Before both checkouts. Git on Windows runners may check out with
+      # CRLF line endings (autocrlf=true is believed to be the runner
+      # default; not verified on a runner), which changes the file hashes
+      # the bench records and would look like a platform difference. A
+      # CRLF checkout was reproduced to fail 1 of 10 tests in review.
+      - name: Keep line endings as committed
+        run: git config --global core.autocrlf false
+
+      - name: Checkout bridge repo
+        uses: actions/checkout@v7
+
+      # The tesseract row reads four files and imports toolkit modules
+      # from explorative-math, so the bench needs a checkout of it.
+      # Pinned to the commit the committed record was made against, so a
+      # later change on explorative-math main cannot look like a platform
+      # difference. The bench also records the em-root commit in its
+      # own JSON output.
+      - name: Checkout explorative-math
+        uses: actions/checkout@v7
+        with:
+          repository: JinnZ2/explorative-math
+          ref: 56737ba714a162c9acca270f55b9572d2fe7f658
+          path: explorative-math
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Run resume bench
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p bench-out
+          {
+            echo "runner_os: $RUNNER_OS"
+            echo "runner_arch: $RUNNER_ARCH"
+            python --version
+            python -c 'import platform,sys;print(platform.platform());print(sys.executable)'
+          } > bench-out/environment.txt 2>&1
+          PYTHONPATH=. python -m experiments.experiment_bridge.snapshot.resume_bench \
+            --output bench-out/resume_bench_run.json \
+            --em-root explorative-math 2>&1 | tee bench-out/console.log
+
+      # EM_ROOT engages the tesseract rows in the tests too; without it
+      # they are only tested as VOID.
+      - name: Run resume tests
+        shell: bash
+        env:
+          EM_ROOT: ${{ github.workspace }}/explorative-math
+        run: PYTHONPATH=. python tests/test_experiment_bridge_resume.py
+
+      - name: Upload bench output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-bench-${{ matrix.os }}-${{ matrix.python }}
+          path: bench-out/
+          if-no-files-found: error
+
+  resume-bench-pypy:
+    # PyPy leg. Separate from the CPython matrix because (a) PyPy
+    # coverage through setup-python is narrower, and (b) a PyPy failure
+    # should not color the platform comparison. A stdlib-only bench
+    # written for 3.10 should run on pypy-3.10; if it does not, the
+    # artifact records where.
+    #
+    # READ THIS JOB FROM ITS ARTIFACT, NOT FROM THE RUN SUMMARY:
+    # continue-on-error makes a red PyPy job show green.
+    name: bench (ubuntu-latest, pypy-3.10)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Keep line endings as committed
+        run: git config --global core.autocrlf false
+
+      - name: Checkout bridge repo
+        uses: actions/checkout@v7
+
+      - name: Checkout explorative-math
+        uses: actions/checkout@v7
+        with:
+          repository: JinnZ2/explorative-math
+          ref: 56737ba714a162c9acca270f55b9572d2fe7f658
+          path: explorative-math
+
+      - name: Set up PyPy
+        uses: actions/setup-python@v7
+        with:
+          python-version: 'pypy-3.10'
+
+      - name: Run resume bench
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p bench-out
+          {
+            echo "runner_os: $RUNNER_OS"
+            echo "runner_arch: $RUNNER_ARCH"
+            python --version
+            python -c 'import platform,sys;print(platform.platform());print(sys.executable)'
+          } > bench-out/environment.txt 2>&1
+          PYTHONPATH=. python -m experiments.experiment_bridge.snapshot.resume_bench \
+            --output bench-out/resume_bench_run.json \
+            --em-root explorative-math 2>&1 | tee bench-out/console.log
+
+      - name: Run resume tests
+        shell: bash
+        env:
+          EM_ROOT: ${{ github.workspace }}/explorative-math
+        run: PYTHONPATH=. python tests/test_experiment_bridge_resume.py
+
+      - name: Upload bench output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-bench-ubuntu-latest-pypy-3.10
+          path: bench-out/
+          if-no-files-found: warn
