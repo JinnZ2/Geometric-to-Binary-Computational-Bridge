@@ -12,7 +12,10 @@ same flow. What changes: the conserved quantity and its dual.
   fluidic      mass.flow ṁ       pressure P         Z = P/ṁ
   optical      photon flux Φ     field amplitude E  Z = E/Φ
   magnetic     flux     Φ_B      MMF   ℱ            Z = ℱ/Φ_B
-  thermal      heat.flow q̇       temp diff ΔT       Z = ΔT/q̇
+  thermal      heat.flow q̇       temp diff ΔT       Z = ΔT/q̇ (pseudo-bond; product != W)
+  thermal_entropy entropy.flow Ṡ  abs. temp T (K)    Z = T/Ṡ  (power-conjugate: T·Ṡ = W)
+  chemical     molar.flow ṅ       chem. pot. μ       Z = μ/ṅ  (power-conjugate: μ·ṅ = W)
+  damage       dmg.rate Ȧ or ω̇    driving force G/Y  one-way  (power-conjugate: G·Ȧ = W >= 0)
 
 GEOMETRY_TO_PARAMETER is the WIDE catalog -- entries for every domain
 this repo cares about. The narrower lowering.LOWER table only covers
@@ -32,8 +35,65 @@ from typing import Literal, Callable, Optional
 # on the dataclass fields so those names parse without escape hatches.
 Domain = Literal[
     "electrical", "mechanical", "acoustic",
-    "fluidic", "optical", "magnetic", "thermal"
+    "fluidic", "optical", "magnetic", "thermal",
+    "thermal_entropy", "chemical", "damage"
 ]
+
+
+# Power-conjugacy and irreversibility metadata per substrate domain.
+# Each entry: (flow_name, flow_unit, effort_name, effort_unit, is_power_conjugate, is_one_way)
+DOMAIN_PAIRS: dict[str, dict] = {
+    "electrical": {
+        "flow_name": "current", "flow_unit": "A",
+        "effort_name": "voltage", "effort_unit": "V",
+        "is_power_conjugate": True, "is_one_way": False,
+    },
+    "mechanical": {
+        "flow_name": "velocity", "flow_unit": "m/s",
+        "effort_name": "force", "effort_unit": "N",
+        "is_power_conjugate": True, "is_one_way": False,
+    },
+    "acoustic": {
+        "flow_name": "volume_flow", "flow_unit": "m^3/s",
+        "effort_name": "pressure", "effort_unit": "Pa",
+        "is_power_conjugate": True, "is_one_way": False,
+    },
+    "fluidic": {
+        "flow_name": "mass_flow", "flow_unit": "kg/s",
+        "effort_name": "pressure", "effort_unit": "Pa",
+        "is_power_conjugate": False, "is_one_way": False,
+    },
+    "optical": {
+        "flow_name": "photon_flux", "flow_unit": "1/s",
+        "effort_name": "field_amplitude", "effort_unit": "V/m",
+        "is_power_conjugate": False, "is_one_way": False,
+    },
+    "magnetic": {
+        "flow_name": "flux_rate", "flow_unit": "Wb/s",
+        "effort_name": "mmf", "effort_unit": "A",
+        "is_power_conjugate": True, "is_one_way": False,
+    },
+    "thermal": {
+        "flow_name": "heat_flow", "flow_unit": "W",
+        "effort_name": "delta_T", "effort_unit": "K",
+        "is_power_conjugate": False, "is_one_way": False,
+    },
+    "thermal_entropy": {
+        "flow_name": "entropy_flow", "flow_unit": "W/K",
+        "effort_name": "temperature_K", "effort_unit": "K",
+        "is_power_conjugate": True, "is_one_way": False,
+    },
+    "chemical": {
+        "flow_name": "molar_flow", "flow_unit": "mol/s",
+        "effort_name": "chemical_potential", "effort_unit": "J/mol",
+        "is_power_conjugate": True, "is_one_way": False,
+    },
+    "damage": {
+        "flow_name": "damage_rate", "flow_unit": "m^2/s",
+        "effort_name": "driving_force", "effort_unit": "J/m^2",
+        "is_power_conjugate": True, "is_one_way": True,
+    },
+}
 
 
 JunctionKind = Literal["0", "1"]      # 0=shared effort, 1=shared flow
@@ -66,9 +126,12 @@ class Element:
     Known kinds:
       store_flow       inductor / mass / inertance / inductance
       store_effort     capacitor / spring / compliance / tank
+      store_degrading  compliance/stiffness store weakened by damage omega in [0, 1)
       dissipate        resistor / damper / acoustic loss
       dissipate_dynamic state-dependent R(state)  (e.g. T^4 radiation,
                        μ(B) reluctance)
+      dissipate_damage one-way irreversible damage bond (G * dA/dt >= 0)
+      dissipate_entropy irreversible port-Hamiltonian entropy generator (S_gen_dot >= 0)
       transform        transformer / lever / horn / lens
       gyrate           cross-domain gyrator coupler
       transformer      cross-domain TF coupler (e.g. coil N:1)
@@ -182,9 +245,27 @@ GEOMETRY_TO_PARAMETER: dict[tuple[str, str], Callable] = {
     ("magnetic", "dissipate"):       # reluctance: ℛ = ℓ/(μA)
         lambda g: g["length"] / (g["mu"] * g["area"]),
 
-    # ----- thermal -----
+    # ----- thermal (pseudo-bond, legacy) -----
     ("thermal", "dissipate"):        # R_th = ℓ / (k A)
         lambda g: g["length"] / (g["k"] * g["area"]),
     ("thermal", "store_effort"):     # C_th = ρ c_p V
         lambda g: g["density"] * g["cp"] * g["volume"],
+
+    # ----- thermal_entropy (power-conjugate: effort=T [K], flow=S_dot [W/K]) -----
+    ("thermal_entropy", "dissipate_entropy"):  # R_S = ℓ * T_ref / (k A)  [K^2 / W]
+        lambda g: g["length"] * g["temp_K"] / (g["k"] * g["area"]),
+    ("thermal_entropy", "store_effort"):       # C_S = ρ c_p V / T_ref    [J / K^2]
+        lambda g: g["density"] * g["cp"] * g["volume"] / g["temp_K"],
+
+    # ----- chemical (power-conjugate: effort=mu [J/mol], flow=n_dot [mol/s]) -----
+    ("chemical", "store_effort"):    # ideal-solution molar capacitance C_chem = n_ref / (R T)
+        lambda g: g["moles_ref"] / (8.314462618 * g["temp_K"]),
+    ("chemical", "dissipate"):       # reaction resistance R_chem = R T / (k_rxn * n_ref)
+        lambda g: (8.314462618 * g["temp_K"]) / (g["rate_const"] * g["moles_ref"]),
+
+    # ----- damage (one-way irreversible: effort=G [J/m^2], flow=A_dot [m^2/s]) -----
+    ("damage", "dissipate_damage"):  # damage resistance R_dmg = G_c / A_dot_ref
+        lambda g: g["G_c"] / g["area_rate_ref"],
+    ("damage", "store_degrading"):   # undamaged axial compliance C0 = ℓ / (E A)
+        lambda g: g["length"] / (g["youngs"] * g["area"]),
 }
