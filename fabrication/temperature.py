@@ -233,3 +233,115 @@ def normalize_measurement(value: float, domain: str, var: str,
         "ref_temp_c": ref_temp_c,
         "material": material,
     }
+
+
+# ---------------------------------------------------------------------
+# Corrected opt-in helpers (2026-12-30) addressing TMP-1..4 without
+# altering legacy functions locked by tests/test_gi_network.py.
+# ---------------------------------------------------------------------
+
+REF_TEMP_C = 20.0  # Single consistent reference temperature (fixes TMP-2)
+
+# Fractional Young's modulus temperature coefficient (1/E)(dE/dT) per deg C
+# Sources: ASM Metals Handbook / NIST cryogenic & room-temperature elastic data.
+DE_OVER_E = {
+    "steel": -2.4e-4,
+    "aluminum": -5.0e-4,
+    "copper": -3.5e-4,
+}
+
+
+def k_correct_modulus(
+    k_measured: float,
+    temp_c: float,
+    ref_temp_c: float = REF_TEMP_C,
+    alpha: float = ALPHA["steel"],
+    de_over_e: float = DE_OVER_E["steel"],
+) -> float:
+    """
+    Correct a measured spring constant k_measured (at temp_c) to ref_temp_c,
+    accounting for both Young's modulus shift (dE/E) and geometry shift (alpha).
+
+    For an axial or flexural elastic element, k scales as E * L (since A/L ~ L):
+      k(T) / k(T_ref) ~ (1 + de_over_e * dT) * (1 + alpha * dT)
+    So k_ref = k_measured / ((1 + de_over_e * dT) * (1 + alpha * dT)).
+    Addresses TMP-1: for steel, de_over_e (-2.4e-4/C) is ~20x larger and
+    opposite in sign to alpha (+12e-6/C).
+    """
+    dt = temp_c - ref_temp_c
+    scale = (1.0 + de_over_e * dt) * (1.0 + alpha * dt)
+    if scale <= 0.0:
+        raise ValueError(f"Non-positive stiffness scale ({scale}) at temp_c={temp_c}")
+    return k_measured / scale
+
+
+def mu_water_strict(temp_c: float) -> float:
+    """
+    Dynamic viscosity of liquid water in Pa*s using the Vogel equation
+    mu(T) = 2.414e-5 * 10^(247.8 / (T_K - 140.0)).
+
+    Refuses temperatures outside liquid water at 1 atm [0 C, 100 C] instead
+    of returning a silent 0 C constant for ice (addresses TMP-4).
+    """
+    if temp_c < 0.0 or temp_c > 100.0:
+        raise ValueError(
+            f"mu_water_strict only valid for liquid water at 1 atm in [0, 100] C; got {temp_c} C"
+        )
+    t_k = temp_c + 273.15
+    return 2.414e-5 * (10.0 ** (247.8 / (t_k - 140.0)))
+
+
+def normalize_measurement_strict(
+    value: float,
+    domain: str,
+    var: str,
+    temp_c: float,
+    ref_temp_c: float = REF_TEMP_C,
+    material: str = "steel",
+) -> dict:
+    """
+    Corrected measurement normalization addressing TMP-1, TMP-2, and TMP-3:
+    - Single module-level default ref_temp_c = 20.0 C (matches copper TCR ref).
+    - Mechanical resonance uses modulus-dominated k_correct_modulus (f ~ sqrt(k)).
+    - Acoustic resonance uses exact ideal-gas sqrt(T_ref / T_meas) scaling.
+    """
+    if domain == "acoustic" and var == "resonance_freq_Hz":
+        t_meas = temp_c + 273.15
+        t_ref = ref_temp_c + 273.15
+        if t_meas <= 0.0 or t_ref <= 0.0:
+            raise ValueError("Absolute temperature must be positive in Kelvin")
+        normalized = value * math.sqrt(t_ref / t_meas)
+        corr = normalized / value if value != 0 else 1.0
+    elif domain == "thermal" and var == "delta_T_steady_K":
+        normalized = value
+        corr = 1.0
+    elif domain == "electrical":
+        if var == "R_value":
+            normalized = r_correct(value, temp_c, ref_temp_c=ref_temp_c)
+        elif var == "C_value":
+            normalized = c_correct(value, temp_c, ref_temp_c=ref_temp_c)
+        elif var == "L_value":
+            normalized = l_correct(value, temp_c, ref_temp_c=ref_temp_c)
+        else:
+            normalized = value
+        corr = normalized / value if value != 0 else 1.0
+    elif domain == "mechanical" and var == "resonance_freq_Hz":
+        alpha = ALPHA.get(material, ALPHA["steel"])
+        de_e = DE_OVER_E.get(material, DE_OVER_E["steel"])
+        k_ref_ratio = k_correct_modulus(1.0, temp_c, ref_temp_c, alpha, de_e)
+        normalized = value * math.sqrt(k_ref_ratio)
+        corr = normalized / value if value != 0 else 1.0
+    else:
+        normalized = value
+        corr = 1.0
+
+    return {
+        "raw": value,
+        "normalized": normalized,
+        "correction_factor": round(corr, 6),
+        "domain": domain,
+        "var": var,
+        "temp_c": temp_c,
+        "ref_temp_c": ref_temp_c,
+        "material": material,
+    }
