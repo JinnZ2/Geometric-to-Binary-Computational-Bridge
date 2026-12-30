@@ -145,8 +145,131 @@ class TestStateEquationsAndTimeStepping(unittest.TestCase):
         self.assertTrue(trace.failed)
         self.assertIsNotNone(trace.failure_time)
         self.assertIn("degrading store failure", trace.failure_reason)
+        self.assertTrue(trace.energy_balance_ok)
         self.assertGreater(trace.entropy_gen_total, 0.0)
         self.assertLess(trace.energy_balance_residual, 1e-2)
+
+    def test_b1_constant_flow_source_power_counted(self):
+        # B1: Constant-flow source (2) + spring (C 0.05) + damper (R 2)
+        ir = SubstrateIR(domain="mechanical")
+        ir.add_junction("j1", "1", "mechanical")
+        els = [
+            Element("source_flow", {}, {"value": 2.0}, BondPort("mechanical", "v", "F", "j1")),
+            Element("store_effort", {}, {"C": 0.05}, BondPort("mechanical", "v", "F", "j1")),
+            Element("dissipate", {}, {"R": 2.0}, BondPort("mechanical", "v", "F", "j1")),
+        ]
+        for idx, el in enumerate(els):
+            ir.elements.append(el)
+            ir.add_bond(idx, "a", "j1")
+        sys = extract_state_equations(ir, bath_temp_K=300.0)
+        trace = step_time(sys, {"q_1": 0.0}, t_end=1.0, dt=1e-3)
+        self.assertAlmostEqual(trace.energies_stored[-1], 40.0, places=3)
+        self.assertTrue(trace.energy_balance_ok)
+        self.assertLess(trace.energy_balance_residual, 1e-6)
+        self.assertFalse(trace.failed)
+
+    def test_b2_damage_bond_slows_coasting_mass_and_conserves_energy(self):
+        # B2: Coasting mass (I=1, p0=0.5, E0=0.125 J) + damage bond (R_dmg=1000)
+        ir = SubstrateIR(domain="mechanical-damage")
+        ir.add_junction("j1", "1", "mechanical")
+        els = [
+            Element("store_flow", {}, {"I": 1.0}, BondPort("mechanical", "v", "F", "j1")),
+            Element("dissipate_damage", {}, {"R_dmg": 1000.0, "G_c": 0.0}, BondPort("damage", "A_dot", "G", "j1")),
+        ]
+        for idx, el in enumerate(els):
+            ir.elements.append(el)
+            ir.add_bond(idx, "a", "j1")
+        sys = extract_state_equations(ir, bath_temp_K=300.0)
+        # tau = I / R_dmg = 1e-3 s; use dt = 1e-4 s for accurate RK4 decay
+        trace = step_time(sys, {"p_0": 0.5, "omega_1": 0.0}, t_end=0.02, dt=1e-4)
+        self.assertLess(abs(trace.states[-1]["p_0"]), 1e-6)
+        self.assertTrue(trace.energy_balance_ok)
+        self.assertLess(trace.energy_balance_residual, 1e-5)
+
+    def test_b3_damage_bond_depends_on_R_dmg_and_respects_G_c_threshold(self):
+        # B3: Same coasting mass with R_dmg=1 vs R_dmg=1000 and threshold G_c=1.0
+        def run_case(r_dmg, g_c, dt):
+            ir = SubstrateIR(domain="mechanical-damage")
+            ir.add_junction("j1", "1", "mechanical")
+            els = [
+                Element("store_flow", {}, {"I": 1.0}, BondPort("mechanical", "v", "F", "j1")),
+                Element("dissipate_damage", {}, {"R_dmg": r_dmg, "G_c": g_c}, BondPort("damage", "A_dot", "G", "j1")),
+            ]
+            for idx, el in enumerate(els):
+                ir.elements.append(el)
+                ir.add_bond(idx, "a", "j1")
+            sys = extract_state_equations(ir, bath_temp_K=300.0)
+            return step_time(sys, {"p_0": 0.5, "omega_1": 0.0}, t_end=1.0, dt=dt)
+
+        # With G_c = 1.0: R_dmg = 1 gives G_drive(0) = 0.5 < G_c -> zero damage;
+        # R_dmg = 1000 gives G_drive(0) = 500 > G_c -> positive damage.
+        t_low = run_case(1.0, 1.0, 1e-3)
+        t_high = run_case(1000.0, 1.0, 1e-4)
+        self.assertEqual(t_low.states[-1]["omega_1"], 0.0)
+        self.assertGreater(t_high.states[-1]["omega_1"], 0.0)
+        # Even at G_c = 0, R_dmg = 1 vs 1000 produce different omega at t = 1 s
+        t_low0 = run_case(1.0, 0.0, 1e-3)
+        t_high0 = run_case(1000.0, 0.0, 1e-4)
+        self.assertNotAlmostEqual(t_low0.states[-1]["omega_1"], t_high0.states[-1]["omega_1"], places=3)
+
+    def test_b4_two_masses_on_one_junction_refused(self):
+        # B4: Two store_flow masses on one 1-junction
+        ir = SubstrateIR(domain="mechanical")
+        ir.add_junction("j1", "1", "mechanical")
+        els = [
+            Element("source_effort", {}, {"value": 5.0}, BondPort("mechanical", "v", "F", "j1")),
+            Element("store_flow", {}, {"I": 1.0}, BondPort("mechanical", "v", "F", "j1")),
+            Element("store_flow", {}, {"I": 3.0}, BondPort("mechanical", "v", "F", "j1")),
+        ]
+        for idx, el in enumerate(els):
+            ir.elements.append(el)
+            ir.add_bond(idx, "a", "j1")
+        with self.assertRaises(ValueError) as ctx:
+            extract_state_equations(ir)
+        self.assertIn("multiple flow-setting elements", str(ctx.exception))
+
+    def test_b5_zero_junction_conflicting_effort_setters_refused(self):
+        # B5: 0-junction with both source_effort and store_effort
+        ir = SubstrateIR(domain="electrical")
+        ir.add_junction("j0", "0", "electrical")
+        els = [
+            Element("source_effort", {}, {"value": 5.0}, BondPort("electrical", "I", "V", "j0")),
+            Element("store_effort", {}, {"C": 0.05}, BondPort("electrical", "I", "V", "j0")),
+            Element("dissipate", {}, {"R": 2.0}, BondPort("electrical", "I", "V", "j0")),
+        ]
+        for idx, el in enumerate(els):
+            ir.elements.append(el)
+            ir.add_bond(idx, "a", "j0")
+        with self.assertRaises(ValueError) as ctx:
+            extract_state_equations(ir)
+        self.assertIn("multiple effort-setting elements", str(ctx.exception))
+
+    def test_b6_effort_source_and_spring_without_inertia_or_damper_refused(self):
+        # B6: 1-junction with force source + spring, no mass and no damper
+        ir = SubstrateIR(domain="mechanical")
+        ir.add_junction("j1", "1", "mechanical")
+        els = [
+            Element("source_effort", {}, {"value": 5.0}, BondPort("mechanical", "v", "F", "j1")),
+            Element("store_effort", {}, {"C": 0.05}, BondPort("mechanical", "v", "F", "j1")),
+        ]
+        for idx, el in enumerate(els):
+            ir.elements.append(el)
+            ir.add_bond(idx, "a", "j1")
+        with self.assertRaises(ValueError) as ctx:
+            extract_state_equations(ir)
+        self.assertIn("algebraic singularity", str(ctx.exception))
+
+    def test_b7_large_dt_flags_energy_balance_violation(self):
+        # B7: build_coupled_damage_loop at dt=1e-2 vs dt=1e-3
+        ir = build_coupled_damage_loop()
+        sys = extract_state_equations(ir, bath_temp_K=300.0)
+        t_coarse = step_time(sys, {"p_1": 0.0, "q_2": 0.0, "omega_2": 0.0}, t_end=30.0, dt=1e-2)
+        t_fine = step_time(sys, {"p_1": 0.0, "q_2": 0.0, "omega_2": 0.0}, t_end=30.0, dt=1e-3)
+        self.assertFalse(t_coarse.energy_balance_ok)
+        self.assertTrue(t_coarse.failed)
+        self.assertIn("energy balance residual", t_coarse.failure_reason)
+        self.assertTrue(t_fine.energy_balance_ok)
+        self.assertLess(t_fine.energy_balance_residual, 1e-4)
 
 
 class TestTemperatureStrictHelpers(unittest.TestCase):
