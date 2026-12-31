@@ -39,6 +39,15 @@ jobs:
       - name: Bridges
         run: PYTHONPATH=. python tests/test_bridges.py
 
+      # 2026-12-31: run both power-bond drafts by name. The broad
+      # tests/test_*.py loop below already finds the 119 suite; the
+      # 120 suite is a module, so it needs its own step.
+      - name: Bond graph power bonds (20 tests)
+        run: PYTHONPATH=. python -m unittest tests.test_bond_graph_extensions -v
+
+      - name: Dated power bonds (five parts)
+        run: PYTHONPATH=. python -m fabrication.power_bonds_2026_12_30.run_checks
+
       - name: Silicon modules
         run: PYTHONPATH=. python tests/test_silicon_modules.py
 

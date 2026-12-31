@@ -27,15 +27,18 @@ License: CC0. Stdlib only.
 
 
 ELEMENT_PREFERENCE = {
-    "store_flow":     "integral",
-    "store_effort":   "integral",
-    "dissipate":      "either",
+    "store_flow":        "integral",
+    "store_effort":      "integral",
+    "store_degrading":   "integral",
+    "dissipate":         "either",
     "dissipate_dynamic": "either",
-    "transform":      "propagate",
-    "transformer":    "propagate",
-    "gyrate":         "propagate",
-    "source_effort":  "fixed_se",
-    "source_flow":    "fixed_sf",
+    "dissipate_damage":  "either",
+    "dissipate_entropy": "either",
+    "transform":         "propagate",
+    "transformer":       "propagate",
+    "gyrate":            "propagate",
+    "source_effort":     "fixed_se",
+    "source_flow":       "fixed_sf",
 }
 
 
